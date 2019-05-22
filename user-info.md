@@ -1,13 +1,3 @@
----
-title: User Info
-permalink: /v2/android/user-info/
-layout: guide
-version: v2
-category: android
-required_modules:
-  - Core
----
-
 # User Info
 
 Information about the user of your app can be useful for personalization and

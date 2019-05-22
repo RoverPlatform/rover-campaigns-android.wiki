@@ -1,19 +1,3 @@
----
-title: FCM Setup
-permalink: /v2/android/fcm-setup/
-layout: guide
-version: v2
-category: android
-required_modules:
-    - Core
-    - Notifications
-tertiary_navigation:
-  - name: Setting up Firebase and Play Services
-    anchor: setting-up-firebase-and-play-services
-  - name: Connect Rover to Firebase Cloud Messaging
-    anchor: connect-rover-to-firebase-cloud-messaging
----
-
 # FCM Setup
 
 The Rover [Campaigns app](https://app.rover.io/campaigns) uses Google's
@@ -29,7 +13,7 @@ its "Server key" to Rover.
 Head to the [Firebase Console](https://console.firebase.google.com/) and ensure
 you are logged in with an appropriate Google account for your project.  Select
 "Add a new project", or, if you have already created one, select it.
-![Welcome to Firebase screen]({{ "/assets/v2/android/fcm-setup/welcome-to-firebase.png" | absolute_url }})
+![Welcome to Firebase screen](/assets/fcm-setup/welcome-to-firebase.png)
 
 On the project "Getting Started" page, you can then select "Add Firebase to your
 Android app".

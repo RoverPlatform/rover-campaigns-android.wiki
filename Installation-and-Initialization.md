@@ -1,16 +1,3 @@
----
-title: Installation and Initialization
-permalink: /v2/android/
-layout: guide
-version: v2
-category: android
-tertiary_navigation:
-  - name: Install the SDK
-    anchor: install-the-sdk
-  - name: Initialization
-    anchor: initialization
----
-
 # Installation and Initialization
 
 The Rover SDK is a collection of Android libraries written in Kotlin. Instead of

@@ -1,19 +1,3 @@
----
-title: Location and Proximity
-permalink: /v2/android/location-proximity/
-layout: guide
-version: v2
-category: android
-required_modules:
-    - Core
-    - Location
-tertiary_navigation:
-    - name: Initialization
-      anchor: initialization
-    - name: Requesting Permission from your User
-      anchor: requesting-permission-from-your-user
----
-
 # Location and Proximity
 
 The Location module brings Rover-powered geofence monitoring, Bluetooth Low

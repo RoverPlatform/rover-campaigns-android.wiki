@@ -1,22 +1,3 @@
----
-title: Notification Center
-permalink: /v2/android/notification-center/
-layout: guide
-version: v2
-category: android
-required_modules:
-    - Core
-    - Notifications
-tertiary_navigation:
-    - name: Presenting Modally
-      anchor: presenting-modally
-    - name: Presenting within an Existing Activity/Layout
-      anchor: presenting-within-an-existing-activitylayout
-    - name: Delivering Notifications
-      anchor: delivering-notifications
-      # TODO missing items for customization!!!
----
-
 # Notification Center
 
 The Notifications Center is an Android View bundled with Rover Notifications
