@@ -4,7 +4,7 @@ The Rover Campaigns SDK is a collection of Android libraries written in Kotlin. 
 a single monolithic library, the Rover Campaigns SDK takes a modular approach, allowing
 you to include only the functionality relevant to your application. The SDK is
 100% open-source and available on
-[GitHub](https://github.com/roverplatform/rover-android).
+[GitHub](https://github.com/roverplatform/rover-campaigns-android).
 
 ----
 
@@ -22,7 +22,7 @@ dependencies {
     repositories {
         // ...
         maven {
-            url "http://roverplatform.github.io/rover-android/maven"
+            url "http://roverplatform.github.io/rover-campaigns-android/maven"
         }
     }
 }
@@ -35,11 +35,10 @@ block.
 ```groovy
 dependencies {
     // ...
-    implementation "io.rover:core:2.2.7"
-    implementation "io.rover:notifications:2.2.7"
-    implementation "io.rover:experiences:2.2.7"
-    implementation "io.rover:location:2.2.7"
-    implementation "io.rover:debug:2.2.7"
+    implementation "io.rover.campaigns:core:3.0.0-beta.1"
+    implementation "io.rover.campaigns:notifications:3.0.0-beta.1"
+    implementation "io.rover.campaigns:location:3.0.0-beta.1"
+    implementation "io.rover.campaigns:debug:3.0.0-beta.1"
 }
 ```
 
@@ -60,7 +59,7 @@ dependency injection framework), call `Rover.initialize` with the list of
 Assemblers:
 
 ```kotlin
-Rover.initialize(
+RoverCampaigns.initialize(
     CoreAssembler(
         accountToken = "YOUR_SDK_TOKEN",
         application = this,
@@ -77,7 +76,6 @@ Rover.initialize(
             }
         },
     ),
-    ExperiencesAssembler(),
     LocationAssembler(),
     DebugAssembler()
 )
