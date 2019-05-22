@@ -1,23 +1,3 @@
----
-title: Deep and Universal Links
-permalink: /v2/android/deep-universal-links/
-layout: guide
-version: v2
-category: android
-required_modules:
-    - Core
-    - Notifications
-tertiary_navigation:
-    - name: Add Rover's Link Launch Activity to your Manifest
-      anchor: add-rovers-link-launch-activity-to-your-manifest
-    - name: Deep Links
-      anchor: deep-links
-    - name: Universal Links
-      anchor: universal-links
----
-
-# Deep and Universal Links
-
 Rover supports launching Experiences and other functionality from both deep and
 universal links.
 
