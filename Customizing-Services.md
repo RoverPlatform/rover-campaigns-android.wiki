@@ -1,4 +1,4 @@
-In many cases, customizing the behaviour of the Rover Campaigns SDK will involve either
+In many cases, customizing the behavior of the Rover Campaigns SDK will involve either
 creating custom implementations of Rover interfaces, or perhaps extending and
 overriding existing Rover objects. Thus, you will need to register your own
 factories into the SDK's built-in dependency injection system to provide them to

@@ -36,7 +36,7 @@ either layout XML or directly in code.
 Embed it in an XML view with:
 
 ```xml
-<io.rover.notifications.ui.NotificationCenterListView
+<io.rover.campaigns.notifications.ui.NotificationCenterListView
     android:id="@+id/notificationCenter"
     android:layout_width="match_parent"
     android:layout_height="match_parent"/>

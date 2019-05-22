@@ -138,9 +138,9 @@ Create a scheduled notification campaign. Add an attachment to the notification.
 Press the Send a Test button and select your test device and verify the push
 notification is received and the image is attached.
 
-### 6.4 Open Experience Tap Behaviour
+### 6.4 Open Experience Tap Behavior
 
-Create a scheduled notification campaign with the tap behaviour set to “Present
+Create a scheduled notification campaign with the tap behavior set to “Present
 an experience”. With your app *in the foreground*, with the notification centre
 area displayed if it has one, press the Send a Test button and select your test
 device.  Tap the push notification when it is received. Verify the experience is

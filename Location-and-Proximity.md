@@ -47,7 +47,7 @@ import android.content.Context
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.support.v7.app.AlertDialog
-import io.rover.rover.Rover
+import io.rover.campaigns.core.RoverCampaigns
 
 private fun makePermissionsAttempt() {
     if (ContextCompat.checkSelfPermission(this,
@@ -104,4 +104,3 @@ appropriate.
 More details on how to properly handle requesting app permissions can be found
 in the <a href="https://developer.android.com/training/permissions/requesting">
 Android documentation: Request App Permissions</a>.
-

@@ -134,7 +134,7 @@ the Rover API get captured:
 
 ## Test Push with Rover Campaigns
 
-Much of the Rover Campaign SDK's user-facing behaviour is mostly triggered by pushes
+Much of the Rover Campaign SDK's user-facing behavior is mostly triggered by pushes
 powered through Rover Campaigns.
 
 Thus, to execute the test steps associated with Push Notifications in the test
