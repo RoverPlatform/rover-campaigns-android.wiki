@@ -13,7 +13,7 @@ its "Server key" to Rover.
 Head to the [Firebase Console](https://console.firebase.google.com/) and ensure
 you are logged in with an appropriate Google account for your project.  Select
 "Add a new project", or, if you have already created one, select it.
-![Welcome to Firebase screen](/assets/fcm-setup/welcome-to-firebase.png)
+[[/assets/fcm-setup/welcome-to-firebase.png|Welcome to Firebase screen]]
 
 On the project "Getting Started" page, you can then select "Add Firebase to your
 Android app".
