@@ -177,7 +177,7 @@ segmentation or personalization.
 Perform an action in your app which causes your app to set some user info
 properties on the Rover SDK. Perform an event flush with your device connected
 to Charles. Assuming [5.2 Background
-Flushing](https://paper.dropbox.com/doc/Chiefs-iOS-Test-Plan--ARJjZcSicR7reSZf7az9driXAg-9B2HSJev2d8j0Rq3KL0q2#:uid=273910724048731858965890&h2=5.2-Background-Flushing)
+Flushing](#)
 is working correctly, the easiest way to perform an event flush is to put your
 app in the background. Watch the network traffic in Charles and look for the
 `trackEvents` mutation. The JSON payload contains an array of `events`. Inspect
@@ -193,7 +193,7 @@ by your app.
 Open the app and sign-in to Ticketmaster through the Presence SDK. After you’ve
 signed in, perform a sync with your device connected to Charles. Assuming [4.1
 Foreground
-Syncing](https://paper.dropbox.com/doc/Clippers-iOS-Test-Plan--APjkm0cArjZg~4dwNcRoyJoMAg-U0vGvtpFHNyEs2XJKcS6A#:uid=910999474647008970728070&h2=4.1-Foreground-Syncing)
+Syncing](#)
 is working correctly, the easiest way to perform a sync is to just open the app.
 Watch the network traffic in Charles and look for a query to Rover’s [GraphQL
 API](https://api.rover.io/graphql) named `Sync` and ensure that the request

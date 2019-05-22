@@ -16,8 +16,8 @@ which is particularly handy when dealing with Google libraries such as FCM.
 Because Rover is avoiding directly calling the FCM library itself, you'll need
 to pass a closure into `NotificationsAssembler` for `requestPushToken` to allow
 it to request the token from Firebase.  It was already included in the
-`Rover.initialize(…)` example given in [Getting
-Started](/android/#initialization), but it is repeated here for clarity:
+`Rover.initialize(…)` example given in [Installation and Initialization](Home),
+but it is repeated here for clarity:
 
 ```kotlin
 NotificationsAssembler(

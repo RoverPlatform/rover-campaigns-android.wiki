@@ -101,9 +101,7 @@ gracefully handle the permission being removed, but it remains prudent to
 continue checking each time from your main home screen or somewhere similarly
 appropriate.
 
-<p class="read-more">
-    {% include icons/book.svg %}
-    More details on how to properly handle requesting app permissions can be found
-    in the <a href="https://developer.android.com/training/permissions/requesting">
-    Android documentation: Request App Permissions</a>.
-</p>
+More details on how to properly handle requesting app permissions can be found
+in the <a href="https://developer.android.com/training/permissions/requesting">
+Android documentation: Request App Permissions</a>.
+
