@@ -1,6 +1,6 @@
 # Getting Started
 
-1. [Installation and Initialization](Installation-and-Initialization)
+1. [Installation and Initialization](Home)
 2. [FCM Setup](FCM-Setup)
 3. [Push Notifications](Push-Notifications)
 4. [Notification Center](Notification-Center)
