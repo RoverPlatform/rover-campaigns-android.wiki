@@ -85,8 +85,8 @@ product design. The mechanism for this is to override the factories for views
 used for the Notification Center within the Rover SDK dependendency injection
 container.
 
-Please see the Android Modules [Overview]({{ "/android/modules/" }}) for
-further direction on overriding factories.
+Please see the [Customizing Services](Customizing-Services) guide for further
+direction on overriding factories.
 
 ### Customize Notification Row Views
 

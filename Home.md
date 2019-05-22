@@ -49,11 +49,6 @@ are various reasons why you may not want to include all the Rover libraries in
 your project.  For instance, you can save method count and APK size by leaving
 off Rover libraries that you don't need.
 
-<p class="read-more">
-    {% include icons/book.svg %}
-    Each of the modules&mdash;including their dependent system frameworks&mdash; is described in the <a href="{{ site.baseurl }}{% link v2/android/modules/overview.md %}">Modules</a> section.
-</p>
-
 ---
 
 ## Initialization

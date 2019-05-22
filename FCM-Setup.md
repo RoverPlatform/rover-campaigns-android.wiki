@@ -60,5 +60,4 @@ And set the Server Key you copied to your clipboard from Firebase in the second 
 
 At this point Rover can deliver push notifications meant for your app to FCM.
 However, to set up your app and the Rover SDK to receive and handle them, you
-will need to proceed to the next step, [Push
-Notifications]({{"/android/push-notifications/" | absolute_url }}).
+will need to proceed to the next step, [Push Notifications](Push-Notifications).
