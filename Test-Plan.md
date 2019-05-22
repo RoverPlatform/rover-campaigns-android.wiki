@@ -36,20 +36,20 @@ Visit [`rv-myapp://presentSettings`](rv-myapp://presentSettings) on your device.
 It should prompt to open the URL in your app. The app should open and display
 the Rover Settings screen.
 
-### 2.2 Experience Deep Link
-
-Open an Experience in the [Rover Experiences](https://app.rover.io/experiences)
-app, and click on the chain/link icon on the right side of the grey top bar.  In
-the dialog box find experience's Deep Link.
-
-Open the link on your device.  It should prompt to open the URL in your app. The
-app should open and display the experience associated with the URL.
-
-### 2.3 Notification Center Deep Link
+### 2.2 Notification Center Deep Link
 
 Visit `rv-myapp://presentNotificationCenter` on your device. It should prompt
 to open the URL in your app. The app should open and display the Rover
 Notification Center.
+
+### 2.3 Experience Deep Link
+
+Open an Experience in the [Rover Experiences](https://app.rover.io/experiences)
+app, and click on the chain/link icon on the right side of the grey top bar. In
+the dialog box find the experience's Deep Link with the experienceID.
+
+Open a deep link on your device corresponding to your chosen schema for displaying an experience with the retrieved experience ID. It should prompt to open the URL in your app. The
+app should open and display the experience associated with the URL.
 
 ---
 
@@ -140,7 +140,7 @@ notification is received and the image is attached.
 
 ### 6.4 Open Experience Tap Behaviour
 
-Create a scheduled notification campaign with the tap behavior set to “Present
+Create a scheduled notification campaign with the tap behaviour set to “Present
 an experience”. With your app *in the foreground*, with the notification centre
 area displayed if it has one, press the Send a Test button and select your test
 device.  Tap the push notification when it is received. Verify the experience is
