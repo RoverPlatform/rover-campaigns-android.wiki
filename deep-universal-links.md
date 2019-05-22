@@ -75,7 +75,6 @@ First add the Activity entry to the manifest:
 Now we'll follow through with adding the three intent filters below to that
 Activity entry to enable the links themselves.
 
-
 ---
 
 ## Deep Links
@@ -97,7 +96,7 @@ link URLs that map to _your_ application. You can find the URL scheme assigned
 to your Rover account in the [Rover Settings](https://app.rover.io/settings)
 app.
 
-![Settings App]({{ "/assets/v2/ios/deep-links/settings-app.jpg" | absolute_url }})
+[[/assets/links/settings-app-url-scheme.jpg|Settings App]]
 
 Then add an intent filter for your deep links to the manifest entry we added
 above for the Activity, with the deep link scheme you acquired above (here
@@ -157,7 +156,7 @@ unique domain that is used to construct Rover universal links. You can find the
 domain assigned to your Rover account in the [Rover
 Settings](https://app.rover.io/settings) app next to the URL scheme.
 
-![Settings App]({{ "/assets/v2/ios/universal-links/settings-app.jpg" | absolute_url }})
+[[/assets/links/settings-app-associated-domain.jpg|Settings App]]
 
 Then add the intent filter for universal links to your Activity manifest entry,
 given that your app universal link domain name is, for example,

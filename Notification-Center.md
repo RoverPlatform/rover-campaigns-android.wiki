@@ -71,11 +71,11 @@ Rover.init(
 
 When authoring a campaign in the [Rover Campaigns](https://app.rover.io/campaigns) app, you have the option to enable "Notification Center" as one of the ways to deliver the campaign.
 
-![Alert Options]({{ "/assets/v2/ios/notification-center/alert-options.jpg" | absolute_url }})
+[[/assets/notification-center/alert-options.jpg|Alert Options]]
 
 When Notification Center is enabled, the notification delivered by the campaign will be accessible in your app's Notification Center in addition to the system-displayed push notification.
 
-![Notification Center Preview]({{ "/assets/v2/ios/notification-center/preview.jpg" | absolute_url }})
+[[/assets/notification-center/preview.jpg|Notification Center Preview]]
 
 ---
 

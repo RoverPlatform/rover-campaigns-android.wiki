@@ -15,10 +15,12 @@ you are logged in with an appropriate Google account for your project.  Select
 
 On the project "Getting Started" page, you can then select "Add Firebase to your
 Android app".
-![Getting Started screen on Firebase]({{ "/assets/v2/android/fcm-setup/firebase-get-started.png" | absolute_url }})
+
+
+[[/assets/fcm-setup/firebase-get-started.png|Getting Started screen on Firebase]]
 
 Fill in your app’s package name and visible name.
-![Add Firebase to your Android app]({{ "/assets/v2/android/fcm-setup/add-firebase-to-android.png" | absolute_url }})
+[[/assets/fcm-setup/add-firebase-to-android.png|Add Firebase to your Android app]]
 
 Press "Register App".  Google will then direct you to download a
 `google-services.json` file, drop it into your Android project’s file tree, and
@@ -39,22 +41,22 @@ You will then need to retrieve the Firebase Web API key and set it on your Rover
 account so that Rover can push notifications through to your app via Firebase.
 
 Click on the gear icon adjacent to "Project Overview" and select Project Settings.
-![Firebase Project Overview]({{ "/assets/v2/android/fcm-setup/firebase-project-overview.png" | absolute_url }})
+[[/assets/fcm-setup/firebase-project-overview.png|Firebase Project Overview]]
 
 Click the Cloud Messaging tab to view the Server Key. Copy it to your clipboard.
-![Firebase Cloud Messaging Settings]({{ "/assets/v2/android/fcm-setup/firebase-cloud-messaging-settings.png" | absolute_url }})
+[[/assets/fcm-setup/firebase-cloud-messaging-settings.png|Firebase Cloud Messaging Settings]]
 
 Open your [Rover Dashboard](https://app.rover.io) and select "Settings".
-![Rover]({{ "/assets/v2/android/fcm-setup/rover-dashboard.png" | absolute_url }})
+[[/assets/fcm-setup/rover-dashboard.png|Rover Dashboard]]
 
 Click the "Android" tile on the Account Settings screen.
-![Rover Account Settings]({{ "/assets/v2/android/fcm-setup/account-settings.png" | absolute_url }})
+[[/assets/fcm-setup/account-settings.png|Rover Account Settings]]
 
 From the Android Settings page click the plus (+) icon next to Firebase Cloud Messaging.
-![Android Settings]({{ "/assets/v2/android/fcm-setup/android-settings.png" | absolute_url }})
+[[/assets/fcm-setup/android-settings.png|Android Settings]]
 
 And set the Server Key you copied to your clipboard from Firebase in the second step.
-![Set Server Key]({{ "/assets/v2/android/fcm-setup/set-server-key.png" | absolute_url }})
+[[/assets/fcm-setup/set-server-key.png|Set Server Key]]
 
 At this point Rover can deliver push notifications meant for your app to FCM.
 However, to set up your app and the Rover SDK to receive and handle them, you
