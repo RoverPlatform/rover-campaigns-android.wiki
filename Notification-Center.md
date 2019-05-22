@@ -98,7 +98,7 @@ To use your own XML layout create a subclass of `NotificationItemView` and
 override the `buildLayout()`, `bind()`, and `bindThumbnail()` methods.
 
 ```kotlin
-import io.rover.notifications.ui.NotificationItemView
+import io.rover.campaigns.notifications.ui.NotificationItemView
 import android.view.LayoutInflater
 
 class MyCustomNotificationItemView: NotificationItemView {
