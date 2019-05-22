@@ -63,7 +63,7 @@ In these examples `rv-myapp` is the *scheme*. Each Rover account has a unique UR
 
 When creating a Rover Campaign with a notification that launches an experience when tapped, Rover Campaigns sends a deep link that conforms to a specific format, that must be handled in your app in order to launch Rover Experiences.
 
-The schema of these deeplinks is:
+The schema of these deep links is:
 
 ```
 rv-myapp://presentExperience?campaignID=xxx&experienceID=xxx
@@ -106,4 +106,4 @@ if (uri?.scheme == "rv-myapp" && uri.host == "presentExperience" && possibleExpe
 
 ## Rover SDK Integration
 
-**Note:** the examples shown above are for supporting the Rover Campaigns SDK where the deep link schema is prescribed for your app and sent via Firebase Cloud Messaging. This is distinct from the Rover SDK where Experiences can be launched with a custom deep link schema. The examples above show an `Activity` handling a Rover Campaigns deep link then using routing to start a Rover SDK experience activity.
+**Note:** The examples shown above are for supporting the Rover Campaigns SDK where the deep link schema is prescribed for your app and sent via Firebase Cloud Messaging. This is distinct from the Rover SDK where Experiences can be launched with a custom deep link schema. The examples above show an `Activity` handling a Rover Campaigns deep link then using routing to start a Rover SDK experience activity.

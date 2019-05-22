@@ -1,13 +1,11 @@
-This guide walks you through setting up the Rover SDK in your app to enable push
+This guide walks you through setting up the Rover Campaigns SDK in your app to enable push
 notifications.
 
-<aside class="info">
-We have designed the SDK to afford implementers with a high degree of control
+**Note:** We have designed the SDK to afford implementers with a high degree of control
 and a minimum of magic.  As such, there will be a little bit of boilerplate
 required below, but this approach will make it easier for you to debug problems
 and manage whatever unusual integration situations might arise in your app,
 which is particularly handy when dealing with Google libraries such as FCM.
-</aside>
 
 ---
 
@@ -35,7 +33,7 @@ NotificationsAssembler(
 ## Firebase Message Receiver
 
 The FCM library calls your Firebase Message Receiver with the incoming push
-notifications themselves.  They need to be delivered to the Rover SDK so they
+notifications themselves.  They need to be delivered to the Rover Campaigns SDK so they
 can be populated into Android's notification drawer and added to the Rover
 Notification Center.  The FCM library may also call it with a new push token in
 the event of a remote update to the push token by Google.
@@ -76,11 +74,8 @@ And add it to the application’s manifest:
 </service>
 ```
 
-<aside class="advanced">
-Note that in the event that you already have Firebase Cloud Messaging configured
+**Note:** That in the event that you already have Firebase Cloud Messaging configured
 in your application for receiving non-Rover pushes you can merge the logic above
 (that, as you can see, is calling methods on Rover's
 <code>PushReceiverInterface</code>) into your existing implementations of the
 token and message receiver methods.
-</aside>
-

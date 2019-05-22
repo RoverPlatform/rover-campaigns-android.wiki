@@ -82,7 +82,7 @@ When Notification Center is enabled, the notification delivered by the campaign 
 ## Customizing Display and Layout
 The Notification Center can (and likely should) be customized to suit your
 product design. The mechanism for this is to override the factories for views
-used for the Notification Center within the Rover SDK dependendency injection
+used for the Notification Center within the Rover Campaigns SDK dependency injection
 container.
 
 Please see the [Customizing Services](Customizing-Services) guide for further
@@ -124,14 +124,11 @@ class MyCustomNotificationItemView: NotificationItemView {
 }
 ```
 
-<aside class="important">
-If your design calls for the rows to have no thumbnail image views, then be sure
+**Note:** If your design calls for the rows to have no thumbnail image views, then be sure
 to override <code>bindThumbnail()</code> with an empty implementation.
 </aside>
 
-<aside class="advanced">
-You can refer to the original version of built-in <a href="https://github.com/RoverPlatform/rover-android/blob/2.2.7/notifications/src/main/kotlin/io/rover/notifications/ui/NotificationItemView.kt"><code>NotificationItemView</code></a>.
-</aside>
+**Note:** You can refer to the original version of built-in <a href="https://github.com/RoverPlatform/rover-android/blob/2.2.7/notifications/src/main/kotlin/io/rover/notifications/ui/NotificationItemView.kt"><code>NotificationItemView</code></a>.
 
 Then override the factory for notification rows to return instances of your
 subclass instead of the built-in one:
@@ -216,6 +213,4 @@ Rover.init(
 )
 ```
 
-<aside class="advanced">
-You can refer to the original version of our swipe to reveal area in XML at <a href="https://github.com/RoverPlatform/rover-android/blob/2.2.7/core/src/main/res/layout/notification_center_default_item_delete_swipe_reveal.xml"><code>notification_center_default_item_delete_swipe_reveal.xml</code></a>.
-</aside>
+**Note:** You can refer to the original version of our swipe to reveal area in XML at <a href="https://github.com/RoverPlatform/rover-android/blob/2.2.7/core/src/main/res/layout/notification_center_default_item_delete_swipe_reveal.xml"><code>notification_center_default_item_delete_swipe_reveal.xml</code></a>.

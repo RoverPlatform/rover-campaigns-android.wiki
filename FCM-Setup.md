@@ -26,12 +26,10 @@ Press "Register App".  Google will then direct you to download a
 `google-services.json` file, drop it into your Android project’s file tree, and
 then direct you to add the Firebase SDK to your app’s `build.gradle` files.
 
-<aside class="advanced">
-Note: If you use multiple package names for prod/debug builds, then you can
+**Note:** If you use multiple package names for prod/debug builds, then you can
 repeat this process to create multiple apps for each package name within the
 single project.  The same google-services.json file will work properly for
 both.
-</aside>
 
 ---
 
@@ -59,5 +57,5 @@ And set the Server Key you copied to your clipboard from Firebase in the second 
 [[/assets/fcm-setup/set-server-key.png|Set Server Key]]
 
 At this point Rover can deliver push notifications meant for your app to FCM.
-However, to set up your app and the Rover SDK to receive and handle them, you
+However, to set up your app and the Rover Campaigns SDK to receive and handle them, you
 will need to proceed to the next step, [Push Notifications](Push-Notifications).

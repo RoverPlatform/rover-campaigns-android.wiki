@@ -8,25 +8,22 @@ Campaigns apps. We'll be using them here to validate that Rover is working
 properly end-to-end.
 
 Make sure you've completed all of the prior steps in the Getting Started guide.
-Experiences and Location/Proximity are optional.
+Location/Proximity are optional.
 
-<aside class="important">
-Whenever you reinstall or clear data on your Android app, the Rover SDK will
+
+**Note:** Whenever you reinstall or clear data on your Android app, the Rover Campaigns SDK will
 generate a new Device Identifier.  This will mean your device will receive a
 duplicate entry in the Rover Audience app, so be sure to double check Device
 IDs.
-</aside>
 
-<aside class="info">
-Note that while you can test with the Android emulator (provided you use a
+**Note:** That while you can test with the Android emulator (provided you use a
 Google Play enabled image), we still recommend using a physical device.
-</aside>
 
 ---
 
 ## Inspecting HTTP traffic with Charles
 
-Many steps in the test procedure involve validating that the Rover SDK is
+Many steps in the test procedure involve validating that the Rover Campaigns SDK is
 successfully communicating with the Rover cloud services as expected and at the
 right times.
 
@@ -42,12 +39,12 @@ started.  You can find it at
 [https://www.charlesproxy.com](https://www.charlesproxy.com).
 
 For our purposes you do not need to set up Charles as a proxy on your local
-worksation, so when it prompts you to automatically do so at first run you do
+workstation, so when it prompts you to automatically do so at first run you do
 not need to agree.
 
 ###  Allow Charles in Your App's Network Security Config
 
-As an extra security fesature by default Android will ensure your app will not
+As an extra security feature by default Android will ensure your app will not
 use any user-configured SSL Certificate Authorities for its outgoing HTTPS
 connections. To use Charles with your app, for Rover or otherwise, it's
 necessary to deactivate this feature, even in your production builds because it
@@ -81,7 +78,7 @@ guide for greater details.
 ### Set up Proxy on Device
 
 Ensure your device is on the same network, or can otherwise reach the machine
-running Charles.  Once it is running, determine the local IP address of your
+running Charles. Once it is running, determine the local IP address of your
 workstation.
 
 Then, enter your device's Settings, select "Wi-Fi", long press on the entry for
@@ -100,7 +97,7 @@ connect request made by anything running on the device.
 ### Trust Charles CA on Device
 
 Then, the next step is to configure HTTPS proxying such that Charles will be
-appear to peer into the otherwise encrypted conversation the Rover SDK will have
+appear to peer into the otherwise encrypted conversation the Rover Campaigns SDK will have
 with the Rover web API.
 
 Visit [`http://chls.pro/ssl`](http://chls.pro/ssl) on the device.  You will be
@@ -123,11 +120,9 @@ In Charles, under the Proxy menu, select "SSL Proxying Settings".  Add
 
 [[/assets/testing/charles-ssl-proxy-settings.png|Enable Charles CA]]
 
-<aside class="info">
-Note that if you are using a public wifi in a café or elsewhere, you may find
+**Note:** If you are using a public wifi in a café or elsewhere, you may find
 this setup may not work because such networks often block connections between local
-devices.  If you have the option, you can try tethering through your test device.
-</aside>
+devices. If you have the option, you can try tethering through your test device.
 
 ### See Traffic Flowing
 
@@ -140,7 +135,7 @@ the Rover API get captured:
 
 ## Test Push with Rover Campaigns
 
-Much of the Rover SDK's user-facing behaviour is mostly triggered by pushes
+Much of the Rover Campaign SDK's user-facing behaviour is mostly triggered by pushes
 powered through Rover Campaigns.
 
 Thus, to execute the test steps associated with Push Notifications in the test

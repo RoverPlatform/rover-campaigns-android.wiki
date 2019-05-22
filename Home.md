@@ -1,7 +1,7 @@
 # Installation and Initialization
 
-The Rover SDK is a collection of Android libraries written in Kotlin. Instead of
-a single monolithic library, the Rover SDK takes a modular approach, allowing
+The Rover Campaigns SDK is a collection of Android libraries written in Kotlin. Instead of
+a single monolithic library, the Rover Campaigns SDK takes a modular approach, allowing
 you to include only the functionality relevant to your application. The SDK is
 100% open-source and available on
 [GitHub](https://github.com/roverplatform/rover-android).
@@ -85,9 +85,7 @@ Rover.initialize(
 Rover.installSaneGlobalHttpCache(application)
 ```
 
-<aside class="info">
-
-Notice <code>Rover.installSaneGlobalHttpCache()</code>: to keep its footprint
+**Note:** The reasoning for the inclusion of <code>Rover.installSaneGlobalHttpCache()</code> is that in order to keep its footprint
 small Rover uses Android’s built-in HTTP client,
 <code>HttpsUrlConnection</code>, and a characteristic of that HTTP client is
 that its cache must be enabled or disabled globally. Rover requires a working
@@ -95,8 +93,6 @@ HTTP client cache, and so asks you to invoke this method here to explicitly
 install a cache to ensure that you are not surprised by Rover changing global
 configuration.  Note that this will have no impact on the other components of
 your app if you use OkHttp/Retrofit or Volley.
-
-</aside>
 
 Wherever you put it, you need to be certain that Rover is initialized before
 Android can dispatch an Intent to the app, such as a push notification or deep

@@ -170,12 +170,12 @@ had a latitude and longitude appropriate to your current location.
 The [User Info](https://developer.rover.io/ios/user-info/) section of the Rover
 documentation explains how you can attach properties about the current user to
 the device which will show up in the Audience app and can be used for
-segmentation or personalization. 
+segmentation or personalization.
 
 ### 8.1 Setting User Info
 
 Perform an action in your app which causes your app to set some user info
-properties on the Rover SDK. Perform an event flush with your device connected
+properties on the Rover Campaigns SDK. Perform an event flush with your device connected
 to Charles. Assuming [5.2 Background
 Flushing](#)
 is working correctly, the easiest way to perform an event flush is to put your

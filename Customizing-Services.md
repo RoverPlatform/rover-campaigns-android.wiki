@@ -1,4 +1,4 @@
-In many cases, customizing the behaviour of the Rover SDK will involve either
+In many cases, customizing the behaviour of the Rover Campaigns SDK will involve either
 creating custom implementations of Rover interfaces, or perhaps extending and
 overriding existing Rover objects.   Thus, you will need to register your own
 factories into the SDK's built-in dependency injection system to provide them to
@@ -67,24 +67,22 @@ Rover.initialize(
 )
 ```
 
-If a given implementation of that object included with the Rover SDK allows
+If a given implementation of that object included with the Rover Campaigns SDK allows
 itself to be extended, you may override that instead.  Many Rover services are
 resolved through their interfaces, though, so in that case you'll want to be
 sure to register your overridden version by the interface type.
 
-<aside class="important">
-Any subsequently registered Assemblers override any conflicting registrations
+**Note:** any subsequently registered Assemblers override any conflicting registrations
 from prior Assemblers, so for many customizations you can provide your own
 Assembler that contains factories for the types you wish to override to
 <code>Rover.initialize()</code>, as long as you put it in the list after the built-in
 Assemblers.
-</aside>
 
 ---
 
 ## Deep Dive: The Dependency Injection Framework
 
-The Rover SDK's internal dependency injection system serves to keep track of and
+The Rover Campaigns SDK's internal dependency injection system serves to keep track of and
 construct all of the various components of the SDK, henceforth referred to as
 Services.  Note that Rover refers to all of its internal objects as
 **Services**, be they stateful singletons or stateless transient view models.
@@ -108,7 +106,5 @@ registration time (that is, at app startup) to run any side effects, like
 setting themselves up to receive events from the Android framework or a library
 (e.g., location updates).
 
-<aside class="info">
-Consult the other guides in the "Advanced Use Cases" section of this documentation
+**Note:** Consult the other guides in the "Advanced Use Cases" section of this documentation
 for specific use cases for overriding services in this manner.
-</aside>
