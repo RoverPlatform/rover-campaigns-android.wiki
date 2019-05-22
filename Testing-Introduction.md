@@ -10,7 +10,6 @@ properly end-to-end.
 Make sure you've completed all of the prior steps in the Getting Started guide.
 Location/Proximity are optional.
 
-
 **Note:** Whenever you reinstall or clear data on your Android app, the Rover Campaigns SDK will
 generate a new Device Identifier.  This will mean your device will receive a
 duplicate entry in the Rover Audience app, so be sure to double check Device
@@ -142,7 +141,7 @@ Thus, to execute the test steps associated with Push Notifications in the test
 plan, you will need to create and use a test Campaign.
 
 Within the app, visit the settings deep link
-([rv-my-app://presentSettings](rv-my-app://presentSettings), with the
+([rv-myapp://presentSettings](rv-myapp://presentSettings), with the
 appropriate deep link scheme for your app), and turn on the Test Device switch
 and leave the app.
 

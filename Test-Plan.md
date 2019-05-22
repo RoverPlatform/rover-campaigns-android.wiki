@@ -15,7 +15,7 @@ correct value can be found in the Rover Settings app labelled “SDK Token”.
 Rover deep links use a specific URL scheme assigned to your Rover account. You
 can find this in the [Rover Settings](https://app.rover.io/settings) app
 labelled “URL Scheme”. Throughout this section of the test plan we will use
-`rv-my-app` when constructing example deep links. Any time you see this value
+`rv-myapp` when constructing example deep links. Any time you see this value
 you should replace it with the correct URL scheme for your app.
 
 Note that typing your deep links into Chrome or another web browser will likely
@@ -31,7 +31,7 @@ you can also use:
 
 ### 2.1 Settings Screen Deep Link
 
-Visit [`rv-my-app://presentSettings`](rv-my-app://presentSettings) on your device.  
+Visit [`rv-myapp://presentSettings`](rv-myapp://presentSettings) on your device.  
 
 It should prompt to open the URL in your app. The app should open and display
 the Rover Settings screen.
@@ -47,7 +47,7 @@ app should open and display the experience associated with the URL.
 
 ### 2.3 Notification Center Deep Link
 
-Visit `rv-my-app://presentNotificationCenter` on your device. It should prompt
+Visit `rv-myapp://presentNotificationCenter` on your device. It should prompt
 to open the URL in your app. The app should open and display the Rover
 Notification Center.
 
