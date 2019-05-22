@@ -1,6 +1,6 @@
 # Getting Started
 
-[Installation and Initialization](installation-initialization.md)
+[Installation and Initialization](installation-initialization)
 
 # Testing & Validation
 
