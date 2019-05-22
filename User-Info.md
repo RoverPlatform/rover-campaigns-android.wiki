@@ -5,7 +5,7 @@ opted-in to receive marketing material. The `UserInfo` service provides an API
 for you to add information about the current user that will be sent to Rover's
 servers and can be utilized for personalization purposes in the [Campaigns
 app](https://app.rover.io/campaigns) and segmentation purposes in the [Audience
-app](https://app.rover.io/audience).  You'll access it through
+app](https://app.rover.io/audience). You'll access it through
 `UserInfoInterface`.
 
 ---
@@ -20,22 +20,22 @@ existing fields and values you have already set. The values are of type
 `AttributeValue`, which constrains the types that you may assign.
 
 ```kotlin
-Rover.sharedInstance.resolveSingletonOrFail(
+RoverCampaigns.shared?.resolveSingletonOrFail(
     UserInfoInterface::class.java
-).update { attributes ->
+)?.update { attributes ->
     attributes["first_name"] = AttributeValue.Scalar.String("Sean")
 }
 ```
 
 ## Clearing Properties
 
-In some cirucmstances you may wish to remove all properties associated with the
+In some circumstances you may wish to remove all properties associated with the
 current user. For example, if your app supports authentication and the user
 logs-out. To remove all user info call the `clear()` method on
 `UserInfoInterface`.
 
 ```kotlin
-Rover.sharedInstance.resolveSingletonOrFail(
+RoverCampaigns.shared?.resolveSingletonOrFail(
     UserInfoInterface::class.java
-).clear()
+)?.clear()
 ```

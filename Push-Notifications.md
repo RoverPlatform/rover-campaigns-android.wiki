@@ -14,7 +14,7 @@ which is particularly handy when dealing with Google libraries such as FCM.
 Because Rover is avoiding directly calling the FCM library itself, you'll need
 to pass a closure into `NotificationsAssembler` for `requestPushToken` to allow
 it to request the token from Firebase.  It was already included in the
-`Rover.initialize(…)` example given in [Installation and Initialization](Home),
+`RoverCampaigns.initialize(…)` example given in [Installation and Initialization](Home),
 but it is repeated here for clarity:
 
 ```kotlin
@@ -43,18 +43,18 @@ Create a Firebase Message Receiver:
 ```kotlin
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import io.rover.core.Rover
-import io.rover.notifications.pushReceiver
+import io.rover.campaigns.core.RoverCampaigns
+import io.rover.campaigns.notifications.PushReceiverInterface
 
 class FirebaseMessageReceiver : FirebaseMessagingService() {
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
-        Rover.sharedInstance.resolve(PushReceiverInterface::class.java)?.onMessageReceivedData(
+        RoverCampaigns.shared?.resolve(PushReceiverInterface::class.java)?.onMessageReceivedData(
             remoteMessage.data
         )
     }
 
     override fun onNewToken(newToken: String?) {
-        Rover.sharedInstance.resolve(PushReceiverInterface::class.java)?.onTokenRefresh(
+        RoverCampaigns.shared?.resolve(PushReceiverInterface::class.java)?.onTokenRefresh(
             newToken
         )
     }

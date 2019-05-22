@@ -12,7 +12,7 @@ and location tracking) by default.  However, you can opt in or out by setting
 parameters on `LocationAssembler` as follows:
 
 ```kotlin
-Rover.initialize(
+RoverCampaigns.initialize(
     // ...,
     LocationAssembler(
         automaticGeofenceMonitoring = true,
@@ -76,7 +76,7 @@ private fun makePermissionsAttempt() {
         }
     } else {
         // Permission has already been granted
-        Rover.sharedInstance.permissionsNotifier.permissionGranted(
+        RoverCampaigns.shared?.permissionsNotifier?.permissionGranted(
             Manifest.permission.ACCESS_FINE_LOCATION
         )
     }
@@ -86,7 +86,7 @@ override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out
     val perms = permissions.zip(grantResults.toList()).associate { it }
 
     if(perms[Manifest.permission.ACCESS_FINE_LOCATION] == PackageManager.PERMISSION_GRANTED) {
-        Rover.sharedInstance.permissionsNotifier.permissionGranted(
+        RoverCampaigns.shared?.permissionsNotifier?.permissionGranted(
             Manifest.permission.ACCESS_FINE_LOCATION
         )
     }

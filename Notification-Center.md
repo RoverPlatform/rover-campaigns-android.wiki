@@ -56,7 +56,7 @@ Notifications module where to find your embedded Notification Center by
 providing the NotificationsAssembler with an Intent for it:
 
 ```kotlin
-Rover.init(
+RoverCampaigns.init(
     /* ... */
     NotificationsAssembler(
         /* ... */
@@ -134,7 +134,7 @@ Then override the factory for notification rows to return instances of your
 subclass instead of the built-in one:
 
 ```kotlin
-Rover.init(
+RoverCampaigns.init(
     /* ... */
     NotificationsAssembler(/* ... */),
     // we create a little anonymous assembler here to override the previous ones.
@@ -158,7 +158,7 @@ Rover.init(
 Override the factory for notification center list empty view to return whatever view you would like to be displayed whenever the list is empty:
 
 ```kotlin
-Rover.init(
+RoverCampaigns.init(
     /* ... */
     NotificationsAssembler(/* ... */),
     // we create a little anonymous assembler here to override the previous ones.
@@ -192,7 +192,7 @@ center.
 Override the factory for notification center list empty view to return whatever view you would like to be displayed whenever the list is empty.  By default this is a red shaded area with a trashcan icon.
 
 ```kotlin
-Rover.init(
+RoverCampaigns.init(
     /* ... */
     NotificationsAssembler(/* ... */),
     // we create a little anonymous assembler here to override the previous ones.

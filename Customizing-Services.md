@@ -36,7 +36,7 @@ Within your Assembler you'll want to register a **Factory** closure to create an
 instance of your implementation within your custom Assembler.
 
 ```kotlin
-Rover.initialize(
+RoverCampaigns.initialize(
     /* ..., */
     // now we'll create a little anonymous Assembler (that is, a dependency injection
     // module) here to override a previous one.
@@ -75,7 +75,7 @@ sure to register your overridden version by the interface type.
 **Note:** any subsequently registered Assemblers override any conflicting registrations
 from prior Assemblers, so for many customizations you can provide your own
 Assembler that contains factories for the types you wish to override to
-<code>Rover.initialize()</code>, as long as you put it in the list after the built-in
+<code>RoverCampaigns.initialize()</code>, as long as you put it in the list after the built-in
 Assemblers.
 
 ---
@@ -87,7 +87,7 @@ construct all of the various components of the SDK, henceforth referred to as
 Services.  Note that Rover refers to all of its internal objects as
 **Services**, be they stateful singletons or stateless transient view models.
 
-The `Rover.shared` singleton is thusly a Dependency Injection **Container**,
+The `RoverCampaigns.shared` singleton is thusly a Dependency Injection **Container**,
 which globally holds the entire Rover object graph.
 
 Each Rover module (e.g. Core, Experiences, Location, and so on) comes with an

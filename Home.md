@@ -55,7 +55,7 @@ off Rover libraries that you don't need.
 In your app’s <a
 href="https://developer.android.com/reference/android/app/Application.html#onCreate()">Application.onCreate</a>
 method or anywhere else you prefer to put initialization logic (such as a
-dependency injection framework), call `Rover.initialize` with the list of
+dependency injection framework), call `RoverCampaigns.initialize` with the list of
 Assemblers:
 
 ```kotlin
@@ -80,10 +80,10 @@ RoverCampaigns.initialize(
     DebugAssembler()
 )
 
-Rover.installSaneGlobalHttpCache(application)
+RoverCampaigns.installSaneGlobalHttpCache(application)
 ```
 
-**Note:** The reasoning for the inclusion of <code>Rover.installSaneGlobalHttpCache()</code> is that in order to keep its footprint
+**Note:** The reasoning for the inclusion of <code>RoverCampaigns.installSaneGlobalHttpCache()</code> is that in order to keep its footprint
 small Rover uses Android’s built-in HTTP client,
 <code>HttpsUrlConnection</code>, and a characteristic of that HTTP client is
 that its cache must be enabled or disabled globally. Rover requires a working
