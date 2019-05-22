@@ -9,9 +9,9 @@
 
 # Testing & Validation
 
-1. [Introduction](Testing-Introduction.md)
-2. [Test Plan](Test-Plan.md)
+1. [Introduction](Testing-Introduction)
+2. [Test Plan](Test-Plan)
 
 # Advanced Use Cases
 
-1. [Customizing Services](Customizing-Services.md)
+1. [Customizing Services](Customizing-Services)
