@@ -1,21 +1,3 @@
----
-title: Push Notifications
-permalink: /v2/android/push-notifications/
-layout: guide
-version: v2
-category: android
-required_modules:
-    - Core
-    - Notifications
-tertiary_navigation:
-    - name: Firebase Instance ID Receiver
-      anchor: firebase-instance-id-receiver
-    - name: Firebase Message Receiver
-      anchor: firebase-message-receiver
-    - name: Firebase Token Clear Callback
-      anchor: firebase-token-clear-callback
----
-
 # Push Notifications
 
 This guide walks you through setting up the Rover SDK in your app to enable push
