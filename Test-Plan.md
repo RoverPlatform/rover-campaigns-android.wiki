@@ -1,32 +1,3 @@
----
-title: Test Plan
-permalink: /v2/android/testing/test-plan/
-layout: guide
-version: v2
-category: android
-tertiary_navigation:
-  - name: 1. Installation and Initialization
-    anchor: 1-installation-and-initialization
-  - name: 2. Deep Links
-    anchor: 2-deep-links
-  - name: 3. Universal Links
-    anchor: 3-universal-links
-  - name: 4. Syncing Data
-    anchor: 4-syncing-data
-  - name: 5. Events
-    anchor: 5-events
-  - name: 6. Push Notifications
-    anchor: 6-push-notifications
-  - name: 7. Location
-    anchor: 7-location
-  - name: 8. User Info
-    anchor: 8-user-info
-  - name: 9. Ticketmaster
-    anchor: 9-ticketmaster     
----
-
-# Test Plan
-
 The following is a test procedure which allows you to verify that your Rover
 integration is complete and working.
 

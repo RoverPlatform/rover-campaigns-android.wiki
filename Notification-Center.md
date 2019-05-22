@@ -1,5 +1,3 @@
-# Notification Center
-
 The Notifications Center is an Android View bundled with Rover Notifications
 module that can display to the user a log of their received notifications, if so
 selected in the Campaign that sent those notifications.

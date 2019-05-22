@@ -1,5 +1,3 @@
-# User Info
-
 Information about the user of your app can be useful for personalization and
 segmentation. For example, you might want to address push notifications to each
 user by name or you may want to segment a campaign to only users who have

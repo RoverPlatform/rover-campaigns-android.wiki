@@ -1,5 +1,3 @@
-# FCM Setup
-
 The Rover [Campaigns app](https://app.rover.io/campaigns) uses Google's
 [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging/) to
 deliver notifications to your app. In order to authorize Rover communication

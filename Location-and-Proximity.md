@@ -1,5 +1,3 @@
-# Location and Proximity
-
 The Location module brings Rover-powered geofence monitoring, Bluetooth Low
 Energy beacon monitoring, and general location tracking to your app, when your
 users grant location permission.  This allows you to automate Rover Campaigns,

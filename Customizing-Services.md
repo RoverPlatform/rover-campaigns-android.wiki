@@ -1,20 +1,3 @@
----
-title: Customizing Services
-permalink: /v2/android/advanced/customizing-services/
-layout: guide
-version: v2
-category: android
-tertiary_navigation:
-    - name: Creating your Custom Implementation of a Rover Service
-      anchor: creating-your-custom-implementation-of-a-rover-service
-    - name: Creating an Assembler
-      anchor: creating-an-assembler
-    - name: "Deep Dive: The Dependency Injection Framework"
-      anchor: deep-dive-the-dependency-injection-framework
----
-
-# Service Customization
-
 In many cases, customizing the behaviour of the Rover SDK will involve either
 creating custom implementations of Rover interfaces, or perhaps extending and
 overriding existing Rover objects.   Thus, you will need to register your own

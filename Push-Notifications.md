@@ -1,5 +1,3 @@
-# Push Notifications
-
 This guide walks you through setting up the Rover SDK in your app to enable push
 notifications.
 

@@ -1,5 +1,3 @@
-# Installation and Initialization
-
 The Rover SDK is a collection of Android libraries written in Kotlin. Instead of
 a single monolithic library, the Rover SDK takes a modular approach, allowing
 you to include only the functionality relevant to your application. The SDK is
