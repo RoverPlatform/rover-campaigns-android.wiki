@@ -37,6 +37,7 @@ dependencies {
     // ...
     implementation "io.rover.campaigns:core:3.0.0-beta.1"
     implementation "io.rover.campaigns:notifications:3.0.0-beta.1"
+    implementation "io.rover.campaigns:experiences:3.0.0-beta.1"
     implementation "io.rover.campaigns:location:3.0.0-beta.1"
     implementation "io.rover.campaigns:debug:3.0.0-beta.1"
 }
@@ -66,6 +67,7 @@ RoverCampaigns.initialize(
         urlSchemes = listOf("rv-myapp"),
         associatedDomains = listOf("myapp.rover.io")
     ),
+    ExperiencesAssembler(),
     NotificationsAssembler(
         applicationContext = this,
         notificationCenterIntent = Intent(context, MyNotificationCenterActivity::class.java),

@@ -48,9 +48,6 @@ Open an Experience in the [Rover Experiences](https://app.rover.io/experiences)
 app, and click on the chain/link icon on the right side of the grey top bar. In
 the dialog box find the experience's Deep Link with the experienceID.
 
-Open a deep link on your device corresponding to your chosen schema for displaying an experience with the retrieved experience ID. It should prompt to open the URL in your app. The
-app should open and display the experience associated with the URL.
-
 ---
 
 ## 3. Universal Links
