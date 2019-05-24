@@ -19,7 +19,7 @@ Content](https://developer.android.com/training/app-links/deep-linking")
 
 ---
 
-## Add Rover Campiagns' Link Launch Activity to your Manifest
+## Add Rover Campaigns' Link Launch Activity to your Manifest
 
 On Android, mapping any URIs to your application must always be done with Intent
 Filters in your Manifest.  Here it is no different.
@@ -35,7 +35,7 @@ immediately open the appropriate content.
 First add the Activity entry to the manifest:
 
 ```xml
-<activity android:name="io.rover.campagins.core.routing.TransientLinkLaunchActivity">
+<activity android:name="io.rover.campaigns.core.routing.TransientLinkLaunchActivity">
     <!-- The below intent filters will go here, read on -->
 </activity>
 ```
@@ -52,10 +52,10 @@ link". A Rover Campaigns deep link is comprised of a scheme, a path and optional
 parameters. An example of a Rover Campaigns deep link that presents an
 experience might look like:
 
-    rv-myapp://presentExperience?campaignID=xxx
+    rv-myapp://presentExperience?campaignID=xxx&experienceID=xxx
 
 In this example `rv-myapp` is the _scheme_, `presentExperience` is the _path_
-and `campaignID=xxx` is a _parameter_.
+and `campaignID=xxx` and `experienceID==xxx` are _parameters_.
 
 A list of all the deep links supported by each module can be found in the
 Modules section of the documentation.
@@ -68,7 +68,7 @@ Settings](https://app.rover.io/settings) app.
 [[/assets/links/settings-app-url-scheme.jpg|URL Scheme field in Rover Settings App]]
 
 Then add an intent filter for your deep links to the manifest entry we added
-above for the Activity, with the deep link scheme you acquired above (here
+above for the `TransientLinkLaunchActivity`, with the deep link scheme you acquired above (here
 assumed to be `rv-myapp`):
 
 ```xml
@@ -127,7 +127,7 @@ Settings](https://app.rover.io/settings) app next to the URL scheme.
 
 [[/assets/links/settings-app-associated-domain.jpg|Associated domain field in Rover Settings App]]
 
-Then add the intent filter for universal links to your Activity manifest entry,
+Then add the intent filter for universal links to your `TransientLinkLaunchActivity` manifest entry,
 given that your app universal link domain name is, for example,
 `myapp.rover.io`:
 

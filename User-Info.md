@@ -17,13 +17,13 @@ You can set info about the current user on the `UserInfo` service using the
 an argument of a copy of the currently set attributes as a hash.  Mutate those
 attributes to add the fields you desire, and they'll be merged into any other
 existing fields and values you have already set. The values are of type
-`AttributeValue`, which constrains the types that you may assign.
+`Any`.
 
 ```kotlin
 RoverCampaigns.shared?.resolveSingletonOrFail(
     UserInfoInterface::class.java
 )?.update { attributes ->
-    attributes["first_name"] = AttributeValue.Scalar.String("Sean")
+    attributes["first_name"] = "Sean"
 }
 ```
 
