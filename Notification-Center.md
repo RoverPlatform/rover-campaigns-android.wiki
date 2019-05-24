@@ -1,6 +1,6 @@
-The Notifications Center is an Android View bundled with Rover Notifications
-module that can display to the user a log of their received notifications, if so
-selected in the Campaign that sent those notifications.
+The Notifications Center is an Android View bundled with Rover Campaigns SDK's
+Notifications module that can display to the user a log of their received
+notifications, if so selected in the Campaign that sent those notifications.
 
 ---
 
@@ -51,7 +51,7 @@ Activity to the view:
 ```
 
 Then, in order to open your Notification Center whenever a Rover Campaign is
-configured to open the app to the notification center, tell the Rover
+configured to open the app to the notification center, tell the Rover Campaigns
 Notifications module where to find your embedded Notification Center by
 providing the NotificationsAssembler with an Intent for it:
 
@@ -128,7 +128,8 @@ class MyCustomNotificationItemView: NotificationItemView {
 to override <code>bindThumbnail()</code> with an empty implementation.
 </aside>
 
-**Note:** You can refer to the original version of built-in <a href="https://github.com/RoverPlatform/rover-android/blob/2.2.7/notifications/src/main/kotlin/io/rover/notifications/ui/NotificationItemView.kt"><code>NotificationItemView</code></a>.
+**Note:** You can refer to the original version of built-in
+[NotificationItemView](https://github.com/RoverPlatform/rover-campaigns-android/blob/master/notifications/src/main/kotlin/io/rover/campaigns/notifications/ui/NotificationItemView.kt).
 
 Then override the factory for notification rows to return instances of your
 subclass instead of the built-in one:

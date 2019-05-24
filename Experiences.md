@@ -1,30 +1,19 @@
----
-title: Experiences
-permalink: /v2/android/experiences/
-layout: guide
-version: v2
-category: android
-required_modules:
-    - Core
-tertiary_navigation:
-    - name: Add Experience Host Activity
-      anchor: add-experience-host-activity
----
-
-# Experiences
-
 Rover Experiences are provided by this module.
 
+**Info:** Rover Experiences are rendered by the standalone [Rover
+SDK](https://github.com/RoverPlatform/rover-android), linked to by this module
+of the Rover Campaigns SDK.
+
 ---
 
-## Add Experience Host Activity
+## Add Rover Activity for Displaying Experiences
 
-Add `ExperienceActivity` to your `AndroidManifest.xml`, setting a Material theme
+Add `RoverActivity` to your `AndroidManifest.xml`, setting a Material theme
 such that the toolbar will properly display your brand colours:
 
 ```xml
 <activity
-    android:name="io.rover.experiences.ui.containers.ExperienceActivity"
+    android:name="io.rover.sdk.ui.containers.RoverActivity"
     android:theme="@style/AppTheme.NoActionBar"
 />
 ```

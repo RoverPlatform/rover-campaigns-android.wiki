@@ -1,5 +1,5 @@
-Rover supports launching Experiences and other functionality from both deep and
-universal links.
+Rover Campaigns supports launching Experiences and other functionality from both
+deep and universal links.
 
 Deep links are for URIs that bear a custom schema specific to your app:
 
@@ -19,13 +19,13 @@ Content](https://developer.android.com/training/app-links/deep-linking")
 
 ---
 
-## Add Rover's Link Launch Activity to your Manifest
+## Add Rover Campiagns' Link Launch Activity to your Manifest
 
 On Android, mapping any URIs to your application must always be done with Intent
-Filters in your Manifest.  With Rover it is no different.
+Filters in your Manifest.  Here it is no different.
 
-Rover provides a headless activity that accepts any Rover-powered deep or
-universal link, `TransientLinkLaunchActivity`.
+The Rover Campaigns SDK provides a headless activity that accepts any Rover
+Campaigns-powered deep or universal link, `TransientLinkLaunchActivity`.
 
 We’ll add an be setting up an Activity entry in your `AndroidManifest.xml` with
 three intent filters: for deep links, one for http universal links, and one for
@@ -47,9 +47,10 @@ Activity entry to enable the links themselves.
 
 ## Deep Links
 
-Many of the resources in the Rover SDK can be navigated to via "deep link". A
-Rover deep link is comprised of a scheme, a path and optional parameters. An
-example of a Rover deep link that presents an experience might look like:
+Many of the resources in the Rover Campaigns SDK can be navigated to via "deep
+link". A Rover Campaigns deep link is comprised of a scheme, a path and optional
+parameters. An example of a Rover Campaigns deep link that presents an
+experience might look like:
 
     rv-myapp://presentExperience?campaignID=xxx
 
@@ -59,10 +60,10 @@ and `campaignID=xxx` is a _parameter_.
 A list of all the deep links supported by each module can be found in the
 Modules section of the documentation.
 
-Each Rover account has a unique URL scheme that is used to construct Rover deep
-link URLs that map to _your_ application. You can find the URL scheme assigned
-to your Rover account in the [Rover Settings](https://app.rover.io/settings)
-app.
+Each Rover account has a unique URL scheme that is used to construct Rover
+Campaigns deep link URLs that map to _your_ application. You can find the URL
+scheme assigned to your Rover account in the [Rover
+Settings](https://app.rover.io/settings) app.
 
 [[/assets/links/settings-app-url-scheme.jpg|URL Scheme field in Rover Settings App]]
 
@@ -104,7 +105,7 @@ Android apps can register themselves to handle URIs launched on the device that
 match a given pattern.  This is analagous to an iOS feature called [Universal
 Links](https://developer.apple.com/ios/universal-links/) that allows seamless
 linking of content that can be accessed through both a browser and within your
-app. Rover supports Universal Links for presenting Experiences.
+app. Rover Campaigns supports Universal Links for presenting Experiences.
 
 An example of a universal Experience URL might look like:
 

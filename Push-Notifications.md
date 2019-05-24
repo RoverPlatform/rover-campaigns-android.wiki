@@ -11,11 +11,11 @@ which is particularly handy when dealing with Google libraries such as FCM.
 
 ## Receive Firebase Push Token
 
-Because Rover is avoiding directly calling the FCM library itself, you'll need
-to pass a closure into `NotificationsAssembler` for `requestPushToken` to allow
-it to request the token from Firebase.  It was already included in the
-`RoverCampaigns.initialize(…)` example given in [Installation and Initialization](Home),
-but it is repeated here for clarity:
+Because the Rover Campaigns SDK is avoiding directly calling the FCM library
+itself, you'll need to pass a closure into `NotificationsAssembler` for
+`requestPushToken` to allow it to request the token from Firebase.  It was
+already included in the `RoverCampaigns.initialize(…)` example given in
+[Installation and Initialization](Home), but it is repeated here for clarity:
 
 ```kotlin
 NotificationsAssembler(
@@ -74,8 +74,8 @@ And add it to the application’s manifest:
 </service>
 ```
 
-**Note:** That in the event that you already have Firebase Cloud Messaging configured
-in your application for receiving non-Rover pushes you can merge the logic above
-(that, as you can see, is calling methods on Rover's
-<code>PushReceiverInterface</code>) into your existing implementations of the
+**Note:** That in the event that you already have Firebase Cloud Messaging
+configured in your application for receiving non-Rover Campaigns pushes you can
+merge the logic above (that, as you can see, is calling methods on Rover
+Campaigns' `PushReceiverInterface`) into your existing implementations of the
 token and message receiver methods.

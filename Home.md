@@ -45,9 +45,9 @@ dependencies {
 
 It’s an a-la-carte selection; you can leave off modules (other than the first,
 `core`, which is always required) that you don’t need for your product.  There
-are various reasons why you may not want to include all the Rover libraries in
-your project.  For instance, you can save method count and APK size by leaving
-off Rover libraries that you don't need.
+are various reasons why you may not want to include all the Rover Campaigns
+libraries in your project.  For instance, you can save method count and APK size
+by leaving off Rover Campaigns libraries that you don't need.
 
 ---
 

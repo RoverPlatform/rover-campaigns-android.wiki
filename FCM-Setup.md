@@ -15,8 +15,6 @@ you are logged in with an appropriate Google account for your project.  Select
 
 On the project "Getting Started" page, you can then select "Add Firebase to your
 Android app".
-
-
 [[/assets/fcm-setup/firebase-get-started.png|Getting Started screen on Firebase]]
 
 Fill in your app’s package name and visible name.
