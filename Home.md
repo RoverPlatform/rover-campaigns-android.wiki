@@ -6,6 +6,13 @@ you to include only the functionality relevant to your application. The SDK is
 100% open-source and available on
 [GitHub](https://github.com/roverplatform/rover-campaigns-android).
 
+**Note:** The Rover Campaigns SDK is used in concert with the [main Rover
+SDK](https://github.com/RoverPlatform/rover-android).  The main Rover SDK renders
+graphical Rover content (Experiences), while this SDK (Rover Campaigns) offers
+additional marketing automation and analytics functionality. You don't need to
+worry about setting up the main Rover SDK; that is largely done for you by the
+Campaigns SDK.
+
 **Note:** If you currently have Rover 2.x already integrated into your app,
 please follow the [2.x to 3.x to Migration Guide](Migration-Guide-2-to-3).
 
