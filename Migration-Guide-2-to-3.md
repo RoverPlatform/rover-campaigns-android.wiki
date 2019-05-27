@@ -1,0 +1,214 @@
+1. Ensure that you have Rover Campaigns maven repository is added to the dependencies → repositories block of your app-level build.gradle. The Rover SDK maven repository should already be present:
+
+```groovy
+// Before
+dependencies {
+    // ...
+    repositories {
+        // ...
+        maven {
+            url "http://roverplatform.github.io/rover-android/maven"
+        }
+    }
+}
+```
+
+```groovy
+// After
+dependencies {
+    // ...
+    repositories {
+        // ...
+        maven {
+            url "http://roverplatform.github.io/rover-android/maven"
+        }
+        maven {
+            url "http://roverplatform.github.io/rover-campaigns-android/maven"
+        }
+    }
+}
+```
+
+2. Navigate to the module level build.gradle file that contains the `dependencies` block with the Rover dependencies. replace all the Rover related dependencies with the new Rover SDK and Rover Campaigns dependencies.
+
+```groovy
+// Before
+dependencies {
+    // ...
+    implementation "io.rover:core:2.2.7"
+    implementation "io.rover:notifications:2.2.7"
+    implementation "io.rover:experiences:2.2.7"
+    implementation "io.rover:location:2.2.7"
+    implementation "io.rover:debug:2.2.7"
+}
+```
+
+```groovy
+// After
+dependencies {
+    // ...
+    implementation "io.rover:sdk:3.0.0-beta.1"
+    implementation "io.rover.campaigns:core:3.0.0-beta.2"
+    implementation "io.rover.campaigns:notifications:3.0.0-beta.2"
+    implementation "io.rover.campaigns:debug:3.0.0-beta.2"
+    implementation "io.rover.campaigns:location:3.0.0-beta.2"
+    implementation "io.rover.campaigns:experiences:3.0.0-beta.2"
+}
+```
+
+**Note:** This will cause a lot of unresolved references due to structural changes from SDK 2 to SDK 3. The main focus of this migration guide is resolving these.
+
+3. Navigate to the `AndroidManifest.xml` file and change the `TransientLinkLaunchActivity` block to reflect the TransientLinkLaunchActivity package change.
+
+```xml
+// Before
+<activity android:name="io.rover.experiences.ui.TransientLinkLaunchActivity">
+    // ...
+    // ...           
+</activity>
+```
+```xml
+// After
+<activity android:name="io.rover.campaigns.core.routing.TransientLinkLaunchActivity">
+    // ...
+</activity>
+```
+4. Change the `ExperienceActivity` block in the `AndroidManifest.xml` to reference the new SDK `RoverActivity`.
+
+```xml
+// Before
+<activity
+     android:name="io.rover.experiences.ui.containers.ExperienceActivity"
+     android:theme="@style/AppTheme.NoActionBar" />
+```
+
+```xml
+// After
+<activity
+    android:name="io.rover.sdk.ui.containers.RoverActivity"
+    android:theme="@style/AppTheme.NoActionBar"
+/>
+```
+
+5. Navigate to where where the Rover initialization code is based (typically a subclass of the Android Application class) and fix the unresolved references by changing references to `Rover` with references to `RoverCampaigns`.
+
+```kotlin
+// Before
+// ...
+import io.rover.core.CoreAssembler
+import io.rover.core.Rover
+import io.rover.debug.DebugAssembler
+import io.rover.experiences.ExperiencesAssembler
+import io.rover.location.LocationAssembler
+import io.rover.notifications.NotificationsAssembler
+// ...
+
+Rover.installSaneGlobalHttpCache(this)
+
+Rover.initialize(
+    CoreAssembler(
+        accountToken = "<YOUR_SDK_TOKEN>",
+        application = this,
+        urlSchemes = listOf("rv-rover-labs-inc"),
+        associatedDomains = listOf("rover-labs-inc.rover.io"),
+        endpoint = "$roverBaseUrl/graphql"
+    ),
+    NotificationsAssembler(
+        // ...
+    ),
+    ExperiencesAssembler(),
+    LocationAssembler(),
+    DebugAssembler()
+)
+```
+
+```kotlin
+// After
+// ...
+import io.rover.campaigns.core.CoreAssembler
+import io.rover.campaigns.core.RoverCampaigns
+import io.rover.campaigns.debug.DebugAssembler
+import io.rover.campaigns.experiences.ExperiencesAssembler
+import io.rover.campaigns.location.LocationAssembler
+import io.rover.campaigns.notifications.NotificationsAssembler
+// ...
+
+RoverCampaigns.installSaneGlobalHttpCache(this)
+
+RoverCampaigns.initialize(
+    CoreAssembler(
+        accountToken = "<YOUR_SDK_TOKEN>",
+        application = this,
+        urlSchemes = listOf("rv-rover-labs-inc"),
+        associatedDomains = listOf("rover-labs-inc.rover.io"),
+        endpoint = "$roverBaseUrl/graphql"
+    ),
+    NotificationsAssembler(
+        // ...
+    ),
+    ExperiencesAssembler(),
+    LocationAssembler(),
+    DebugAssembler()
+)
+```
+
+**Note:** There is a `Rover.initialize()` function exposed through the `Experiences` module, this is already called on initialization of the Experiences assembler so does not need to be called again here. Only `RoverCampaigns.initialize()` should be called
+
+6. Change all instances where `Rover.shared` or `Rover.sharedInstance` is called to `RoverCampaigns.shared` and change imports to reflect this.
+
+```kotlin
+// Before
+Rover.shared?
+Rover.sharedInstance
+```
+
+```kotlin
+// After
+RoverCampaigns.shared?
+```
+
+7. If `ExperienceActivity.makeIntent` is called anywhere, replace this with `RoverActivity.makeIntent`.
+
+```kotlin
+// Before
+ExperienceActivity.makeIntent(this, experienceId = "<YOUR_EXPERIENCE_ID>", campaignId = null)
+```
+
+```kotlin
+// After
+RoverActivity.makeIntent(this, experienceId = "<YOUR_EXPERIENCE_ID>", campaignId = null)
+```
+
+8. For any other imports that are unresolved, they must be replaced with the corresponding Campaigns SDK import, the easiest way to resolve this is the delete the unresolved imports and use Android Studio auto import feature on unresolved references in the code.
+
+```kotlin
+// Before
+import io.rover.core.Rover
+import io.rover.core.permissions.PermissionsNotifierInterface
+import io.rover.notifications.ui.concerns.NotificationsRepositoryInterface
+```
+
+```xml
+// After
+import io.rover.campaigns.core.RoverCampaigns
+import io.rover.campaigns.core.permissions.PermissionsNotifierInterface
+import io.rover.campaigns.notifications.ui.concerns.NotificationsRepositoryInterface
+```
+
+9. If manually using NotificationCenterListView change the reference in the xml file where the NotificationCenterListView is referenced to instead reference the corresponding Campaigns NotificationCenterListView.
+
+```xml
+// Before
+<io.rover.notifications.ui.NotificationCenterListView
+  // ...
+  />
+```
+
+```xml
+// After
+<io.rover.campaigns.notifications.ui.NotificationCenterListView
+  // ...
+  />
+```
+
+The migration should now be complete from v2 to v3 and Rover v3 should be functionally equivalent.

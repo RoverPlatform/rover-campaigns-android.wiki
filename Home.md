@@ -6,6 +6,9 @@ you to include only the functionality relevant to your application. The SDK is
 100% open-source and available on
 [GitHub](https://github.com/roverplatform/rover-campaigns-android).
 
+**Note:** If you currently have Rover 2.x already integrated into your app,
+please follow the [2.x to 3.x to Migration Guide](Migration-Guide-2-to-3).
+
 ----
 
 ## Install the SDK
