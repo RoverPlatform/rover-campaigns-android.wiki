@@ -200,7 +200,7 @@ RoverCampaigns.shared?
 
 **Note:** The new `Rover.shared?` property is nullable.  You will need to use `!!` (or otherwise safe access) at all your usage sites.
 
-7. If `ExperienceActivity.makeIntent()` is called anywhere, replace this with `RoverActivity.makeIntent()`.
+If `ExperienceActivity.makeIntent()` is called anywhere, replace this with `RoverActivity.makeIntent()`.
 
 ```kotlin
 // Before
@@ -214,7 +214,7 @@ RoverActivity.makeIntent(this, experienceId = "<YOUR_EXPERIENCE_ID>", campaignId
 
 **Note:** Experience IDs are now always required, even if you are launching an experience for a Rover Campaign.
 
-8. For any other imports that are unresolved, they must be replaced with the corresponding Campaigns SDK import, the easiest way to resolve this is to delete the unresolved imports and use the Android Studio auto import feature on any unresolved references in the code.
+For any other imports that are unresolved, they must be replaced with the corresponding Campaigns SDK import, the easiest way to resolve this is to delete the unresolved imports and use the Android Studio auto import feature on any unresolved references in the code.
 
 ```kotlin
 // Before
