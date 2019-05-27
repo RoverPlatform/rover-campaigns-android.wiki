@@ -14,7 +14,7 @@ worry about setting up the main Rover SDK; that is largely done for you by the
 Campaigns SDK.
 
 **Note:** If you currently have Rover 2.x already integrated into your app,
-please follow the [2.x to 3.x to Migration Guide](Migration-Guide-2-to-3).
+please follow the [2.x to 3.x to Migration Guide](Migration-Guide-2.x-to-3.x).
 
 ----
 
