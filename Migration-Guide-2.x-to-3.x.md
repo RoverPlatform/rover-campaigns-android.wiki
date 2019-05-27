@@ -77,7 +77,7 @@ dependencies {
     // ...
 </activity>
 ```
-4. Change the `ExperienceActivity` block in the `AndroidManifest.xml` to reference the new SDK `RoverActivity`.
+4. Change the `ExperienceActivity` block in the `AndroidManifest.xml` to reference the new SDK's `RoverActivity`.
 
 ```xml
 // Before
@@ -94,7 +94,7 @@ dependencies {
 />
 ```
 
-5. Navigate to where where the Rover initialization code is based (typically a subclass of the Android Application class) and fix the unresolved references by changing references to `Rover` with references to `RoverCampaigns`.
+5. Navigate to where the Rover initialization code is based (typically a subclass of the Android Application class) and fix the unresolved references by changing references to `Rover` with references to `RoverCampaigns`.
 
 ```kotlin
 // Before
@@ -156,7 +156,9 @@ RoverCampaigns.initialize(
 )
 ```
 
-**Note:** There is a `Rover.initialize()` function exposed through the `Experiences` module, this is already called on initialization of the Experiences assembler so does not need to be called again here. Only `RoverCampaigns.initialize()` should be called
+If you have assemblers from other optional Rover modules added, they similarly will carry forward.
+
+**Note:** There is a `Rover.initialize()` function exposed through the `Experiences` module, this is already called on initialization of the Experiences assembler so does not need to be called again here. Only `RoverCampaigns.initialize()` should be called.
 
 6. Change all instances where `Rover.shared` or `Rover.sharedInstance` is called to `RoverCampaigns.shared` and change imports to reflect this.
 
@@ -171,6 +173,8 @@ Rover.sharedInstance
 RoverCampaigns.shared?
 ```
 
+**Note:** The new `Rover.shared?` property is nullable.  You will need to use `!!` (or otherwise safe access) at all your usage sites.
+
 7. If `ExperienceActivity.makeIntent()` is called anywhere, replace this with `RoverActivity.makeIntent()`.
 
 ```kotlin
@@ -182,6 +186,8 @@ ExperienceActivity.makeIntent(this, experienceId = "<YOUR_EXPERIENCE_ID>", campa
 // After
 RoverActivity.makeIntent(this, experienceId = "<YOUR_EXPERIENCE_ID>", campaignId = null)
 ```
+
+**Note:** Experience IDs are now always required, even if you are launching an experience for a Rover Campaign.
 
 8. For any other imports that are unresolved, they must be replaced with the corresponding Campaigns SDK import, the easiest way to resolve this is to delete the unresolved imports and use the Android Studio auto import feature on any unresolved references in the code.
 
@@ -199,7 +205,7 @@ import io.rover.campaigns.core.permissions.PermissionsNotifierInterface
 import io.rover.campaigns.notifications.ui.concerns.NotificationsRepositoryInterface
 ```
 
-9. If manually using NotificationCenterListView change the reference in the xml file where the NotificationCenterListView is referenced to instead reference the corresponding Campaigns NotificationCenterListView.
+9. If manually using `NotificationCenterListView` change the reference in the XML file where the `NotificationCenterListView` is referenced to instead reference the corresponding Campaigns `NotificationCenterListView`.
 
 ```xml
 // Before
@@ -215,4 +221,4 @@ import io.rover.campaigns.notifications.ui.concerns.NotificationsRepositoryInter
   />
 ```
 
-The migration should now be complete from v2 to v3 and Rover v3 should be functionally equivalent.
+The migration is now complete.
