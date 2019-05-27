@@ -64,7 +64,7 @@ dependencies {
 }
 ```
 
-Many Rover types have been moved and/or renamed to their new homes in their respective SDKs. This will cause a lot of unresolved references due to structural changes from SDK 2 to SDK 3. The main focus of this migration guide is resolving these.
+Many Rover types have been moved and/or renamed to accommodate the split of the SDK. The main focus of this migration guide will be to aid you in resolving the newly unresolved references.
 
 # Update XML References
 
