@@ -167,7 +167,7 @@ Rover.sharedInstance
 RoverCampaigns.shared?
 ```
 
-7. If `ExperienceActivity.makeIntent` is called anywhere, replace this with `RoverActivity.makeIntent`.
+7. If `ExperienceActivity.makeIntent()` is called anywhere, replace this with `RoverActivity.makeIntent()`.
 
 ```kotlin
 // Before
@@ -179,7 +179,7 @@ ExperienceActivity.makeIntent(this, experienceId = "<YOUR_EXPERIENCE_ID>", campa
 RoverActivity.makeIntent(this, experienceId = "<YOUR_EXPERIENCE_ID>", campaignId = null)
 ```
 
-8. For any other imports that are unresolved, they must be replaced with the corresponding Campaigns SDK import, the easiest way to resolve this is the delete the unresolved imports and use Android Studio auto import feature on unresolved references in the code.
+8. For any other imports that are unresolved, they must be replaced with the corresponding Campaigns SDK import, the easiest way to resolve this is to delete the unresolved imports and use the Android Studio auto import feature on any unresolved references in the code.
 
 ```kotlin
 // Before
