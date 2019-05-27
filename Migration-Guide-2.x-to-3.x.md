@@ -1,4 +1,4 @@
-The Rover SDK split into two components, the new Rover SDK itself contains only the  Experiences rendering functionality, and the automation and campaigns functionality is found in the Rover Campaigns SDK.
+The Rover SDK split into two components: the new Rover SDK itself contains only the  Experiences rendering functionality, and the automation and campaigns functionality is found in the Rover Campaigns SDK.
 
 1. Ensure that you have Rover Campaigns maven repository is added to the dependencies → repositories block of your app-level build.gradle. The Rover SDK maven repository should already be present:
 
