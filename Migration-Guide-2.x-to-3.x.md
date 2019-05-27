@@ -185,7 +185,7 @@ If you have assemblers from other optional Rover modules added, they similarly w
 
 **Note:** There is a `Rover.initialize()` function exposed through the `Experiences` module, this is already called on initialization of the Experiences assembler so does not need to be called again here. Only `RoverCampaigns.initialize()` should be called.
 
-6. Change all instances where `Rover.shared` or `Rover.sharedInstance` is called to `RoverCampaigns.shared` and change imports to reflect this.
+Change all instances where `Rover.shared` or `Rover.sharedInstance` is called to `RoverCampaigns.shared` and change imports to reflect this.
 
 ```kotlin
 // Before
