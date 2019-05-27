@@ -1,6 +1,10 @@
+# Getting Started
+
 The Rover SDK has been split into two components: the new version of the Rover SDK itself which contains only the  Experiences rendering functionality, and the new Rover Campaigns SDK which contains the automation and campaigns functionality.  The gives you the benefit of being able to upgrade Rover components independently of one another going forward.
 
-1. Ensure that you have Rover Campaigns maven repository is added to the dependencies → repositories block of your app-level build.gradle. The Rover SDK maven repository should already be present:
+# Change Repositories
+
+Ensure that you have Rover Campaigns maven repository is added to the dependencies → repositories block of your app-level build.gradle. The Rover SDK maven repository should already be present:
 
 ```groovy
 // Before
@@ -34,7 +38,7 @@ dependencies {
 }
 ```
 
-2. Navigate to the module level build.gradle file that contains the `dependencies` block with the Rover dependencies. Replace all the Rover related dependencies with the new Rover SDK and Rover Campaigns dependencies.
+Then, navigate to the module level build.gradle file that contains the `dependencies` block with the Rover dependencies. Replace all the Rover related dependencies with the new Rover SDK and Rover Campaigns dependencies.
 
 ```groovy
 // Before
@@ -62,7 +66,9 @@ dependencies {
 
 **Note:** This will cause a lot of unresolved references due to structural changes from SDK 2 to SDK 3. The main focus of this migration guide is resolving these.
 
-3. Navigate to the `AndroidManifest.xml` file and change the `TransientLinkLaunchActivity` block to reflect the TransientLinkLaunchActivity package change.
+# Update XML References
+
+Navigate to the `AndroidManifest.xml` file and change the `TransientLinkLaunchActivity` block to reflect the TransientLinkLaunchActivity package change.
 
 ```xml
 // Before
@@ -77,7 +83,8 @@ dependencies {
     // ...
 </activity>
 ```
-4. Change the `ExperienceActivity` block in the `AndroidManifest.xml` to reference the new SDK's `RoverActivity`.
+
+Change the `ExperienceActivity` block in the `AndroidManifest.xml` to reference the new SDK's `RoverActivity`.
 
 ```xml
 // Before
@@ -94,7 +101,25 @@ dependencies {
 />
 ```
 
-5. Navigate to where the Rover initialization code is based (typically a subclass of the Android Application class) and fix the unresolved references by changing references to `Rover` with references to `RoverCampaigns`.
+If manually using `NotificationCenterListView` change the reference in the XML file where the `NotificationCenterListView` is referenced to instead reference the corresponding Campaigns `NotificationCenterListView`.
+
+```xml
+// Before
+<io.rover.notifications.ui.NotificationCenterListView
+  // ...
+  />
+```
+
+```xml
+// After
+<io.rover.campaigns.notifications.ui.NotificationCenterListView
+  // ...
+  />
+```
+
+# Update Code References
+
+Navigate to where the Rover initialization code is based (typically a subclass of the Android Application class) and fix the unresolved references by changing references to `Rover` with references to `RoverCampaigns`.
 
 ```kotlin
 // Before
@@ -203,22 +228,6 @@ import io.rover.notifications.ui.concerns.NotificationsRepositoryInterface
 import io.rover.campaigns.core.RoverCampaigns
 import io.rover.campaigns.core.permissions.PermissionsNotifierInterface
 import io.rover.campaigns.notifications.ui.concerns.NotificationsRepositoryInterface
-```
-
-9. If manually using `NotificationCenterListView` change the reference in the XML file where the `NotificationCenterListView` is referenced to instead reference the corresponding Campaigns `NotificationCenterListView`.
-
-```xml
-// Before
-<io.rover.notifications.ui.NotificationCenterListView
-  // ...
-  />
-```
-
-```xml
-// After
-<io.rover.campaigns.notifications.ui.NotificationCenterListView
-  // ...
-  />
 ```
 
 The migration is now complete.
