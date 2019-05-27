@@ -20,4 +20,4 @@
 
 # Upgrading
 
-1. [2.x to 3.x Migration Guide](Migration-Guide-2-to-3)
+1. [2.x to 3.x Migration Guide](Migration-Guide-2.x-to-3.x)
