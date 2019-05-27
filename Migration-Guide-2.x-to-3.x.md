@@ -1,4 +1,4 @@
-The Rover SDK has been split into two components: the new version of the Rover SDK itself which contains only the  Experiences rendering functionality, and the new Rover Campaigns SDK which contains the automation and campaigns functionality.
+The Rover SDK has been split into two components: the new version of the Rover SDK itself which contains only the  Experiences rendering functionality, and the new Rover Campaigns SDK which contains the automation and campaigns functionality.  The gives you the benefit of being able to upgrade Rover components independently of one another going forward.
 
 1. Ensure that you have Rover Campaigns maven repository is added to the dependencies → repositories block of your app-level build.gradle. The Rover SDK maven repository should already be present:
 
@@ -21,27 +21,30 @@ dependencies {
     // ...
     repositories {
         // ...
-        maven {
-            url "http://roverplatform.github.io/rover-android/maven"
-        }
+        // Repository containing the Rover Campaigns SDK:
         maven {
             url "http://roverplatform.github.io/rover-campaigns-android/maven"
         }
+        // Repository containing the Rover SDK:
+        maven {
+            url "http://roverplatform.github.io/rover-android/maven"
+        }
+
     }
 }
 ```
 
-2. Navigate to the module level build.gradle file that contains the `dependencies` block with the Rover dependencies. replace all the Rover related dependencies with the new Rover SDK and Rover Campaigns dependencies.
+2. Navigate to the module level build.gradle file that contains the `dependencies` block with the Rover dependencies. Replace all the Rover related dependencies with the new Rover SDK and Rover Campaigns dependencies.
 
 ```groovy
 // Before
 dependencies {
     // ...
-    implementation "io.rover:core:2.2.7"
-    implementation "io.rover:notifications:2.2.7"
-    implementation "io.rover:experiences:2.2.7"
-    implementation "io.rover:location:2.2.7"
-    implementation "io.rover:debug:2.2.7"
+    implementation "io.rover:core:2.2.12"
+    implementation "io.rover:notifications:2.2.12"
+    implementation "io.rover:experiences:2.2.12"
+    implementation "io.rover:location:2.2.12"
+    implementation "io.rover:debug:2.2.12"
 }
 ```
 
@@ -49,7 +52,6 @@ dependencies {
 // After
 dependencies {
     // ...
-    implementation "io.rover:sdk:3.0.0-beta.1"
     implementation "io.rover.campaigns:core:3.0.0-beta.2"
     implementation "io.rover.campaigns:notifications:3.0.0-beta.2"
     implementation "io.rover.campaigns:debug:3.0.0-beta.2"
