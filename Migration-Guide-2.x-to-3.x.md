@@ -223,7 +223,7 @@ import io.rover.core.permissions.PermissionsNotifierInterface
 import io.rover.notifications.ui.concerns.NotificationsRepositoryInterface
 ```
 
-```xml
+```kotlin
 // After
 import io.rover.campaigns.core.RoverCampaigns
 import io.rover.campaigns.core.permissions.PermissionsNotifierInterface
