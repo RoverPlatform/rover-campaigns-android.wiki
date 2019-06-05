@@ -194,7 +194,7 @@ Syncing](#)
 is working correctly, the easiest way to perform a sync is to just open the app.
 Watch the network traffic in Charles and look for a query to Rover’s [GraphQL
 API](https://api.rover.io/graphql) named `Sync` and ensure that the request
-contains a value for `ticketmasterHostMemberID` or `ticketmasterMemberID`.
+contains a value for `ticketmasterhostMemberID` or `ticketmasterteamMemberID`.
 Ensure the HTTP response body includes a value for `data.ticketmaster`.
 
 ### 9.2 Ticketmaster Credentials Persisted
