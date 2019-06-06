@@ -230,4 +230,16 @@ import io.rover.campaigns.core.permissions.PermissionsNotifierInterface
 import io.rover.campaigns.notifications.ui.concerns.NotificationsRepositoryInterface
 ```
 
+**Note:** There used to be an ID wrapper type, this has been removed. If you are instantiating Rover IDs, for
+example for starting Experiences, they should be replaced by using the string directly.
+
+```kotlin
+// Before
+ID(rawValue = "my-id")
+```
+```kotlin
+// After
+"my-id"
+```
+
 The migration is now complete.
