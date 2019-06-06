@@ -1,6 +1,6 @@
 # Getting Started
 
-The Rover SDK has been split into two components: the new version of the Rover SDK itself which contains only the  Experiences rendering functionality, and the new Rover Campaigns SDK which contains the automation and campaigns functionality.  The gives you the benefit of being able to upgrade Rover components independently of one another going forward.
+The Rover SDK has been split into two components: the new version of the Rover SDK itself which contains only the  Experiences rendering functionality, and the new Rover Campaigns SDK which contains the automation and campaigns functionality.  This gives you the benefit of being able to upgrade Rover components independently of one another going forward.
 
 # Change Repositories
 
