@@ -119,6 +119,8 @@ If manually using `NotificationCenterListView` change the reference in the XML f
 
 # Update Code References
 
+## Rover renamed to RoverCampaigns
+
 Navigate to where the Rover initialization code is based (typically a subclass of the Android Application class) and fix the unresolved references by changing references to `Rover` with references to `RoverCampaigns`.
 
 ```kotlin
@@ -200,6 +202,8 @@ RoverCampaigns.shared?
 
 **Note:** The new `Rover.shared?` property is nullable.  You will need to use `!!` (or otherwise safe access) at all your usage sites.
 
+## Activity Renamed
+
 If `ExperienceActivity.makeIntent()` is called anywhere, replace this with `RoverActivity.makeIntent()`.
 
 ```kotlin
@@ -214,6 +218,7 @@ RoverActivity.makeIntent(this, experienceId = "<YOUR_EXPERIENCE_ID>", campaignId
 
 **Note:** Experience IDs are now always required, even if you are launching an experience for a Rover Campaign.
 
+## Cleaning Up the Remaining Imports
 For any other imports that are unresolved, they must be replaced with the corresponding Campaigns SDK import, the easiest way to resolve this is to delete the unresolved imports and use the Android Studio auto import feature on any unresolved references in the code.
 
 ```kotlin
@@ -230,6 +235,8 @@ import io.rover.campaigns.core.permissions.PermissionsNotifierInterface
 import io.rover.campaigns.notifications.ui.concerns.NotificationsRepositoryInterface
 ```
 
+## Remove usage of ID type
+
 **Note:** There used to be an ID wrapper type, this has been removed. If you are instantiating Rover IDs, for
 example for starting Experiences, they should be replaced by using the string directly.
 
@@ -241,5 +248,9 @@ ID(rawValue = "my-id")
 // After
 "my-id"
 ```
+
+## Remove AttributeValue Wrappers
+
+In 2.x, Attributes (used in user data and other places), involved wrapping all the primitive value types in an `AttributeValue` object.  This has been removed; `Attributes` is now `Map<String, Any>` and so you can set your primitive values (strings, ints, lists, and so on) directly without wrapping them in `AttributeValue`.
 
 The migration is now complete.
