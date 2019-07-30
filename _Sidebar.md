@@ -17,6 +17,7 @@
 # Advanced Use Cases
 
 1. [Customizing Services](Customizing-Services)
+2. [Tracking Gimbal Events](Tracking-Gimbal-Events)
 
 # Upgrading
 
