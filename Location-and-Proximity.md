@@ -101,6 +101,67 @@ gracefully handle the permission being removed, but it remains prudent to
 continue checking each time from your main home screen or somewhere similarly
 appropriate.
 
+## Android 10 Permission Changes
+If your app targets Android 10 or higher, you must declare the `ACCESS_BACKGROUND_LOCATION` permission in your app's manifest file and receive user permission in order 
+for the Rover Location module to receive regular location updates while your app is in the background running on android 10 devices. The following code block modifies the above permissions code
+in order to additionally request the `ACCESS_BACKGROUND_LOCATION` permission and inform Rover if the permission is granted. If `ACCESS_FINE_LOCATION` is already granted then the following will
+request the `ACCESS_BACKGROUND_LOCATION` permission and notify Rover if granted. If `ACCESS_FINE_LOCATION` is not granted then it will request both permissions and notify Rover if any of the permissions are granted.
+
+```kotlin
+private fun makePermissionsAttempt() {
+    if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+
+        if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.ACCESS_FINE_LOCATION)) {
+            AlertDialog.Builder(this)
+                .setMessage("Debug App would like to use your location to discover Geofences and Beacons.")
+                .setNeutralButton("Got it") { _, _ ->
+                    makePermissionsAttempt()
+                }
+        } else {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_BACKGROUND_LOCATION),
+                0
+            )
+        }
+    } else {
+        // Permission has already been granted
+        RoverCampaigns.shared?.resolveSingletonOrFail(PermissionsNotifierInterface::class.java)?.permissionGranted(
+            Manifest.permission.ACCESS_FINE_LOCATION
+        )
+
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            RoverCampaigns.shared?.resolveSingletonOrFail(PermissionsNotifierInterface::class.java)?.permissionGranted(
+                Manifest.permission.ACCESS_BACKGROUND_LOCATION
+            )
+        } else {
+            ActivityCompat.requestPermissions(this,
+                arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION), 0
+            )
+        }
+        
+    }
+}
+
+override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    val perms = permissions.zip(grantResults.toList()).associate { it }
+
+    if(perms[Manifest.permission.ACCESS_FINE_LOCATION] == PackageManager.PERMISSION_GRANTED) {
+        RoverCampaigns.shared?.resolveSingletonOrFail(PermissionsNotifierInterface::class.java)?.permissionGranted(
+            Manifest.permission.ACCESS_FINE_LOCATION
+        )
+    }
+
+    if(perms[Manifest.permission.ACCESS_BACKGROUND_LOCATION] == PackageManager.PERMISSION_GRANTED) {
+        RoverCampaigns.shared?.resolveSingletonOrFail(PermissionsNotifierInterface::class.java)?.permissionGranted(
+            Manifest.permission.ACCESS_BACKGROUND_LOCATION
+        )
+    }
+}
+```
+
+
+
 More details on how to properly handle requesting app permissions can be found
 in the <a href="https://developer.android.com/training/permissions/requesting">
 Android documentation: Request App Permissions</a>.
