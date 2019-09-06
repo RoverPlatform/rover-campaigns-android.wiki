@@ -103,9 +103,19 @@ appropriate.
 
 ## Android 10 Permission Changes
 If your app targets Android 10 or higher, you must declare the `ACCESS_BACKGROUND_LOCATION` permission in your app's manifest file and receive user permission in order 
-for the Rover Location module to receive regular location updates while your app is in the background running on android 10 devices. The following code block modifies the above permissions code
-in order to additionally request the `ACCESS_BACKGROUND_LOCATION` permission and inform Rover if the permission is granted. If `ACCESS_FINE_LOCATION` is already granted then the following will
-request the `ACCESS_BACKGROUND_LOCATION` permission and notify Rover if granted. If `ACCESS_FINE_LOCATION` is not granted then it will request both permissions and notify Rover if any of the permissions are granted.
+for the Rover Location module to receive regular location updates while your app is in the background running on android 10 devices. 
+
+Declaring `ACCESS_BACKGROUND_LOCATION` permission in app's mainfest:
+```xml
+<manifest ... >
+  <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+</manifest>
+```
+
+The following code block modifies the above requesting permissions code in order to additionally request the `ACCESS_BACKGROUND_LOCATION` permission and inform Rover if the permission is granted. 
+If `ACCESS_FINE_LOCATION` is already granted then the following will request the `ACCESS_BACKGROUND_LOCATION` permission and notify Rover if granted. If `ACCESS_FINE_LOCATION` is not granted then it will request both permissions and notify Rover if any of the permissions are granted.
+
+Requesting both `ACCESS_BACKGROUND_LOCATION` and `ACCESS_FINE_LOCATION` user permissions:
 
 ```kotlin
 private fun makePermissionsAttempt() {
@@ -138,8 +148,7 @@ private fun makePermissionsAttempt() {
             ActivityCompat.requestPermissions(this,
                 arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION), 0
             )
-        }
-        
+        } 
     }
 }
 
