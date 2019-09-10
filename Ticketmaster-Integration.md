@@ -19,7 +19,7 @@ RoverCampaigns.initialize(
 )
 ```        
 
-Then you need to implement and configure a `PresenseLoginListener` in an Activity (as describe in the <a href="https://developer.ticketmaster.com/products-and-docs/sdks/presence-sdk/android/index.html">
+Then you need to implement and configure a `PresenceLoginListener` in an Activity (as described in the <a href="https://developer.ticketmaster.com/products-and-docs/sdks/presence-sdk/android/index.html">
 Presence SDK documentation</a>), and then from there you'll resolve Rover Campaigns' `TicketmasterAuthorizer` objects
 and call functions on it to keep Rover Campaigns up to date on Ticketmaster logins.
 
