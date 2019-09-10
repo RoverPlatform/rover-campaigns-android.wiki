@@ -18,6 +18,7 @@
 
 1. [Customizing Services](Customizing-Services)
 2. [Tracking Gimbal Events](Tracking-Gimbal-Events)
+3. [Integrating with Ticketmaster](Ticketmaster-Integration)
 
 # Upgrading
 
