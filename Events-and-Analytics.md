@@ -14,8 +14,10 @@ The `screenName` parameter is the only one that is required. It should be a stat
 The `screenName` can be any valid string. It can contain special characters, spaces and its case will be preserved.
 #### Slash Notation
 If your app has many screens it can be useful to group screens into logical sections by using "Slash Notation". For example, if your app contains a "Stats" section with individual `Fragments` for "Team Stats" and "Player Stats" it is conventional to prefix their names with a common group name, separated by a slash:
-• screenName: "Stats / Player Stats"
-• screenName: "Stats / Team Stats"
+
+* screenName: "Stats / Player Stats"
+* screenName: "Stats / Team Stats"
+
 This is helpful when viewing screen views in analytics and enables filtering by logical groups.
 ### contentID and contentName
 For screens that track dynamic content it can be useful to include information about what the screen is currently displaying. For example, an `ArticleDetailActivity` that fetches an article by ID and displays it to the user should include information about the current article when the screen is viewed. The `contentID` and `contentName` parameters are provided for this purpose. Lets revisit the code sample from above.
