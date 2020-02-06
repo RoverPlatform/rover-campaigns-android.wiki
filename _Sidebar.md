@@ -8,6 +8,7 @@
 6. [Notification Center](Notification-Center)
 7. [Location and Proximity](Location-and-Proximity)
 8. [User Info](User-Info)
+9. [Events and Analytics](Events-and-Analytics)
 
 # Testing & Validation
 
