@@ -127,6 +127,16 @@ Settings](https://app.rover.io/settings) app next to the URL scheme.
 
 [[/assets/links/settings-app-associated-domain.jpg|Associated domain field in Rover Settings App]]
 
+Below that are the settings for each platform. In order to setup universal links correctly, some of your app credentials
+need to be added in the universal links section of the android settings. 
+
+[[/assets/links/settings-universal-links-add.png|Universal links section in Rover Settings App]]
+
+The package name field is the applicationId specified in the build.gradle file of the base module of your application.
+The SHA-256 certificate fingerprint is the fingerprint for your signing key used to sign your apk before deploying to the play store.
+If your application has app signing by google play enabled then this can be found by navigating to the App signing section of the Google play console.
+If your application does not have app signing enabled then the Java keytool can be used to retrieve the certificate fingerprint, use of this tool is documented [here](https://developer.android.com/training/app-links/verify-site-associations#web-assoc).
+
 Then add the intent filter for universal links to your `TransientLinkLaunchActivity` manifest entry,
 given that your app universal link domain name is, for example,
 `myapp.rover.io`:
