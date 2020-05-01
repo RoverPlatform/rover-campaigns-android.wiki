@@ -63,15 +63,15 @@ app.
 ### 3.1 App Links File
 
 After following the [Site
-Association](https://developer.rover.io/android/deep-universal-links/)
-instructions on the Rover developer website, Rover will host an [App
+Association](https://github.com/RoverPlatform/rover-campaigns-android/wiki/Deep-and-Universal-Links#universal-links)
+instructions, Rover will host an [App
 Links](https://developer.android.com/training/app-links/verify-site-associations)
 [Digital Asset Links
 JSON](https://developer.android.com/training/app-links/verify-site-associations)
 for you. You can access the file at your associated domain and the path expected
 by Google. E.g. `https://my-app.rover.io/.well-known/assetlinks.json` . View
 your association file in the browser and ensure the `package_name` value is
-correct as outlined on the Rover developer website.
+correct.
 
 ### 3.2 Experience Universal Link
 
