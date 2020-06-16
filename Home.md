@@ -32,7 +32,10 @@ dependencies {
     repositories {
         // ...
         maven {
-            url "http://sroverplatform.github.io/rover-campaigns-android/maven"
+            url "https://roverplatform.github.io/rover-campaigns-android/maven"
+        }
+        maven {
+            url "https://roverplatform.github.io/rover-android/maven"
         }
     }
 }
