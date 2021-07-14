@@ -20,9 +20,9 @@ already included in the `RoverCampaigns.initialize(…)` example given in
 ```kotlin
 NotificationsAssembler(
     // ...,
-    requestPushToken = { tokenFutureCallback ->
-        FirebaseInstanceId.getInstance().instanceId.addOnCompleteListener { task ->
-            tokenFutureCallback(task.result?.token)
+    requestPushToken = { tokenCallback ->
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task -> 
+            if (task.isSuccessful) tokenCallback(task.result) 
         }
     }
 )
