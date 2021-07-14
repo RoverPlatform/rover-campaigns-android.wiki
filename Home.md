@@ -86,11 +86,11 @@ RoverCampaigns.initialize(
         applicationContext = this,
         notificationCenterIntent = Intent(context, MyNotificationCenterActivity::class.java),
         smallIconResId = R.mipmap.my_small_icon,
-        requestPushToken =  { tokenFutureCallback ->
-            FirebaseInstanceId.getInstance().instanceId.addOnCompleteListener { task ->
-                tokenFutureCallback(task.result?.token)
+        requestPushToken = { tokenCallback ->
+            FirebaseMessaging.getInstance().token.addOnCompleteListener { task -> 
+                if (task.isSuccessful) tokenCallback(task.result) 
             }
-        },
+        }
     ),
     LocationAssembler(),
     DebugAssembler()
