@@ -53,7 +53,7 @@ class FirebaseMessageReceiver : FirebaseMessagingService() {
         )
     }
 
-    override fun onNewToken(newToken: String?) {
+    override fun onNewToken(newToken: String) {
         RoverCampaigns.shared?.resolve(PushReceiverInterface::class.java)?.onTokenRefresh(
             newToken
         )
