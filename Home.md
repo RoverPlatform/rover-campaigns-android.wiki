@@ -32,10 +32,7 @@ dependencies {
     repositories {
         // ...
         maven {
-            url "https://roverplatform.github.io/rover-campaigns-android/maven"
-        }
-        maven {
-            url "https://roverplatform.github.io/rover-android/maven"
+            url "https://judoapp.github.io/judo-maven/maven"
         }
     }
 }
