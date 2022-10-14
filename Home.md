@@ -48,7 +48,7 @@ block.
 ```groovy
 dependencies {
     // ...
-    implementation "io.rover:sdk:3.8.1"
+    implementation "io.rover:sdk:3.8.2"
     implementation "io.rover.campaigns:core:3.7.4"
     implementation "io.rover.campaigns:notifications:3.7.4"
     implementation "io.rover.campaigns:experiences:3.7.4"
