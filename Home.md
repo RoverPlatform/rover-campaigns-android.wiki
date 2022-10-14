@@ -49,11 +49,11 @@ block.
 dependencies {
     // ...
     implementation "io.rover:sdk:3.8.2"
-    implementation "io.rover.campaigns:core:3.7.4"
-    implementation "io.rover.campaigns:notifications:3.7.4"
-    implementation "io.rover.campaigns:experiences:3.7.4"
-    implementation "io.rover.campaigns:location:3.7.4"
-    implementation "io.rover.campaigns:debug:3.7.4"
+    implementation "io.rover.campaigns:core:3.10.0"
+    implementation "io.rover.campaigns:notifications:3.10.0"
+    implementation "io.rover.campaigns:experiences:3.10.0"
+    implementation "io.rover.campaigns:location:3.10.0"
+    implementation "io.rover.campaigns:debug:3.10.0"
 }
 ```
 
